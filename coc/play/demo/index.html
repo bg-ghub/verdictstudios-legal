@@ -2,34 +2,52 @@
 <html lang="nl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Probeer Cassatie of Cel: een gratis, beperkte preview met acht juridische vragen, uitleg en bronnen. Beschikbaar in Nederlands, Frans, Duits en Engels.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11281f">
+  <meta name="description" content="Speel het eerste bedrijf van Cassatie of Cel gratis in je browser. Dezelfde zaken, hulplijnen en gunsten als in de app.">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.verdictstudios.be; style-src 'self'; img-src 'self' data:; connect-src https://analytics.verdictstudios.be; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <title>Cassatie of Cel — Preview</title>
-  <link rel="stylesheet" href="demo.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src 'self'; script-src 'self' https://analytics.verdictstudios.be; style-src 'self'; img-src 'self' data:; connect-src https://analytics.verdictstudios.be; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Cassatie of Cel — Speel het eerste bedrijf</title>
+  <link rel="icon" href="../assets/icon-192.png">
   <link rel="stylesheet" href="../assets/analytics/analytics-consent.css">
+  <link rel="stylesheet" href="demo.css">
   <script src="../assets/analytics/analytics-config.js" defer></script>
   <script src="../assets/analytics/analytics-consent.js" defer></script>
-  <script src="data.js" defer></script>
   <script src="demo.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#preview">Ga naar de preview</a>
-  <header class="site-header">
-    <a class="wordmark" href="../" aria-label="Cassatie of Cel">Cassatie <span>of</span> Cel</a>
-    <div class="language-control">
-      <label for="language">Taal</label>
-      <select id="language">
-        <option value="nl">Nederlands</option>
-        <option value="fr">Français</option>
-        <option value="de">Deutsch</option>
-        <option value="en">English</option>
-      </select>
+  <a class="skip" href="#game" data-copy="skip">Naar het spel</a>
+  <button class="skip" id="mobile-site-menu" data-copy="options" type="button" aria-haspopup="dialog">Website en privacy</button>
+  <main class="stage">
+    <section class="brief" aria-labelledby="demo-heading">
+      <a class="studio" href="../nl/" data-home>Verdict Studios</a>
+      <div class="brief-heading">
+        <p class="eyebrow" data-copy="kicker">Cassatie of Cel · Gratis webdemo</p>
+        <h1 id="demo-heading" data-copy="heading">Pleit je eerste zaak.</h1>
+      </div>
+      <p class="lede" data-copy="lede">Twee zaken, dan de confrontatie met de Notoire Querulant. Speel hetzelfde eerste bedrijf als in de app, met dezelfde hulplijnen en gunsten.</p>
+      <p class="footnote" data-copy="progress">Je voortgang blijft in deze browser en gaat niet mee naar de app.</p>
+      <nav class="desk-links" aria-label="Website">
+        <a href="../nl/" data-home data-copy="about">Over het spel</a>
+        <button type="button" id="open-site-menu" data-copy="options" aria-haspopup="dialog">Website en privacy</button>
+      </nav>
+    </section>
+    <div class="device"><div class="glass">
+      <iframe id="game" title="Cassatie of Cel — speelbaar eerste bedrijf" referrerpolicy="no-referrer"></iframe>
+    </div></div>
+  </main>
+  <dialog id="site-menu" aria-labelledby="site-menu-heading">
+    <div class="sheet-header">
+      <h2 id="site-menu-heading" data-copy="options">Website en privacy</h2>
+      <button type="button" id="close-site-menu" data-copy="close" autofocus>Terug naar het spel</button>
     </div>
-  </header>
-  <main id="preview" tabindex="-1"></main>
-  <footer class="site-footer"><p id="privacy"></p><a id="footer-link" href="../"></a></footer>
-  <noscript><p class="noscript">Deze preview heeft JavaScript nodig. / Cette démo nécessite JavaScript. / Diese Vorschau benötigt JavaScript. / This preview needs JavaScript. <a href="../">Cassatie of Cel</a></p></noscript>
+    <p class="sheet-note" data-copy="progress">Je voortgang blijft in deze browser en gaat niet mee naar de app.</p>
+    <div id="preferences"></div>
+    <footer class="sheet-links">
+      <a href="../nl/" data-home data-copy="about">Over het spel</a>
+      <a id="privacy" href="/#nl" data-copy="privacy">Privacy en contact</a>
+    </footer>
+  </dialog>
+  <noscript><div class="noscript"><p>Deze demo heeft JavaScript nodig. / Cette démo nécessite JavaScript. / Diese Demo benötigt JavaScript. / This demo requires JavaScript.</p><a href="../">Cassatie of Cel</a></div></noscript>
 </body>
 </html>

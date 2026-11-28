@@ -43,7 +43,7 @@
     const safe={website:config.websiteId,hostname:'verdictstudios.be',url:page.url,title:page.title,
       language,referrer:referrerOrigin()};
     if(payload.name===undefined)return safe;
-    if(payload.name==='web_demo_started'||payload.name==='web_demo_completed'){
+    if(payload.name==='web_first_act_started'||payload.name==='web_first_act_completed'){
       if(page.url!=='/coc/play/demo/')return null;
       return {...safe,name:payload.name};
     }
