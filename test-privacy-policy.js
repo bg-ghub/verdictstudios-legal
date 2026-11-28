@@ -41,7 +41,7 @@ for (const lang of languages) {
     assert.doesNotMatch(section, /use the career code|gebruikt u de carrièrecode|utilisez le code de carrière|verwenden Sie den\s+Laufbahn-Code/i);
   });
 
-  test(`${lang}: planned milestone analytics is explicit, optional and not presented as live`, () => {
+  test(`${lang}: native milestones require the named iOS release, enabled service and consent`, () => {
     const section = html.match(new RegExp(`<section id="${lang}" lang="${lang}">([\\s\\S]*?)</section>`))?.[1];
     assert.ok(section);
     const planned = section.match(new RegExp(`<h3 id="analytics-${lang}">([\\s\\S]*?)<h2>5\\.`))?.[1];
@@ -52,22 +52,22 @@ for (const lang of languages) {
     for (const reason of ['menu', 'demo_complete', 'locked_content']) {
       assert.ok(planned.includes(`<code>${reason}</code>`), `${lang}: missing unlock reason ${reason}`);
     }
-    for (const value of ['28', '2026', '50', '30', '7', 'HTTPS', 'Hetzner Online', 'GmbH', '1.2.1']) {
+    for (const value of ['28', '2026', '50', '30', '7', 'HTTPS', 'Hetzner Online', 'GmbH', '1.2.1', 'iOS 1.2.2', 'Android', 'TestFlight']) {
       assert.ok(planned.includes(value), `${lang}: missing analytics detail ${value}`);
     }
     assert.doesNotMatch(planned, /AWS|Amazon Web Services|DynamoDB/);
     const required = {
-      nl: [/nog niet actief/, /uitdrukkelijke\s+toestemming/, /niet delen/, /Instellingen/, /offline/, /willekeurige code/, /niet absoluut anoniem/, /30 dagen/, /7 dagen/, /niet\s+verzonden berichten/, /geen individuele bijdrage/, /Alleen deelnemers/],
-      fr: [/pas encore actifs/, /consentement\s+explicite/, /ne pas partager/, /Réglages/, /hors ligne/, /code aléatoire/, /absolument anonyme/, /30 jours/, /7 jours/, /messages non envoyés/, /contribution individuelle/, /Seules les personnes consentantes/],
-      de: [/noch nicht aktiv/, /ausdrückliche Einwilligung/, /nicht teilen/, /Einstellungen/, /offline/, /zufälliger Code/, /nicht als absolut anonym/, /30 Tage/, /7 Tagen/, /unversandte Nachrichten/, /einzelnen Beitrag/, /Nur einwilligende Nutzer/],
-      en: [/not yet active/, /explicit consent/, /do not share/, /Settings/, /offline/, /random code/, /not\s+describe this as absolutely anonymous/, /30 days/, /7 days/, /unsent messages/, /individual\s+contribution/, /Only consenting participants/],
+      nl: [/als iOS 1\.2\.2[\s\S]*is uitgebracht, de tellerdienst is ingeschakeld/, /uitdrukkelijke\s+toestemming/, /niet delen/, /Instellingen/, /offline/, /willekeurige code/, /niet absoluut anoniem/, /30 dagen/, /7 dagen/, /niet\s+verzonden berichten/, /geen individuele bijdrage/, /Alleen deelnemers/],
+      fr: [/l’App Store, que le service de comptage est activé/, /consentement\s+explicite/, /ne pas partager/, /Réglages/, /hors ligne/, /code aléatoire/, /absolument anonyme/, /30 jours/, /7 jours/, /messages non envoyés/, /contribution individuelle/, /Seules les personnes consentantes/],
+      de: [/wenn iOS 1\.2\.2[\s\S]*veröffentlicht ist, der Zähldienst aktiviert ist/, /ausdrückliche Einwilligung/, /nicht teilen/, /Einstellungen/, /offline/, /zufälliger Code/, /nicht als absolut anonym/, /30 Tage/, /7 Tagen/, /unversandte Nachrichten/, /einzelnen Beitrag/, /Nur einwilligende Nutzer/],
+      en: [/only if iOS 1\.2\.2[\s\S]*the counting service is enabled/, /explicit consent/, /do not share/, /Settings/, /offline/, /random code/, /not\s+describe this as absolutely anonymous/, /30 days/, /7 days/, /unsent messages/, /individual\s+contribution/, /Only consenting participants/],
     };
     for (const pattern of required[lang]) assert.match(planned, pattern, `${lang}: missing ${pattern}`);
     const hosting = {
-      nl: [/Neurenberg, Duitsland \(EU\)/, /geen serverback-ups of snapshots/, /De dienst staat uit/],
-      fr: [/Nuremberg, en Allemagne \(UE\)/, /aucune sauvegarde du serveur ni aucun instantané/, /Il est désactivé/],
-      de: [/Nürnberg,\s+Deutschland \(EU\)/, /keine Server-Sicherungen oder Snapshots/, /Er ist ausgeschaltet/],
-      en: [/Nuremberg, Germany \(EU\)/, /no server\s+backups or snapshots/, /It is switched off/],
+      nl: [/Neurenberg, Duitsland \(EU\)/, /geen serverback-ups of snapshots/, /stond de dienst uit/],
+      fr: [/Nuremberg, en Allemagne \(UE\)/, /aucune sauvegarde du serveur ni aucun instantané/, /il était désactivé/],
+      de: [/Nürnberg,\s+Deutschland \(EU\)/, /keine Server-Sicherungen oder Snapshots/, /war er ausgeschaltet/],
+      en: [/Nuremberg, Germany \(EU\)/, /no server\s+backups or snapshots/, /it was switched off/],
     };
     for (const pattern of hosting[lang]) assert.match(planned, pattern, `${lang}: missing verified hosting ${pattern}`);
     assert.doesNotMatch(planned, /Before activation|Vóór activering|Avant toute activation|Vor Aktivierung/);
