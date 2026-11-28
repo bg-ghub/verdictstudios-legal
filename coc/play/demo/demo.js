@@ -75,13 +75,22 @@
   else positionConsent();
 
   let langObserver;
+  function syncPhonePalette() {
+    const doc = frame.contentDocument?.documentElement;
+    if (!doc) return;
+    const palette = frame.contentWindow.getComputedStyle(doc);
+    const glass = frame.parentElement;
+    glass.style.setProperty('--phone-surface', palette.getPropertyValue('--bg'));
+    glass.style.setProperty('--phone-ink', palette.getPropertyValue('--ink'));
+  }
   frame.addEventListener('load', () => {
     langObserver?.disconnect();
     const gameDocument = frame.contentDocument?.documentElement;
     if (!gameDocument) return;
-    // The real game already owns its language buttons. Follow that one choice
-    // for the surrounding website, without touching the run or its data.
+    // The game owns language and appearance. Match the decorative safe areas
+    // to its actual palette (classic/modern and light/dark) without reading saves.
     const update = () => {
+      syncPhonePalette();
       const next = gameDocument.lang;
       if (!supported(next) || next === lang) return;
       lang = next; localize();
@@ -90,8 +99,9 @@
     };
     update();
     langObserver = new MutationObserver(update);
-    langObserver.observe(gameDocument, {attributes:true, attributeFilter:['lang']});
+    langObserver.observe(gameDocument, {attributes:true, attributeFilter:['lang','data-theme','data-style']});
   });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', syncPhonePalette);
   window.addEventListener('message', event => {
     if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
     const message = event.data;

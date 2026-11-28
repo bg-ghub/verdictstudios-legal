@@ -50,14 +50,15 @@ h1 {
   border: 0; border-radius: 0; background: transparent;
 }
 .device {
-  --rim: .52rem;
+  --rim: .42rem;
+  --corner: clamp(2.8rem,4vw,3.55rem);
   justify-self: center; position: relative; isolation: isolate;
   width: min(100%, 25.6rem, max(20rem, calc(48.5vh - 1.46rem)));
   width: min(100%, 25.6rem, max(20rem, calc(48.5svh - 1.46rem)));
   aspect-ratio: 390 / 804;
-  padding: var(--rim); border-radius: 2.45rem;
-  background: linear-gradient(110deg, #777a70, #202523 15%, #393d36 44%, #101813 64%, #83857b 92%, #41463e);
-  box-shadow: inset 0 0 0 1px #a5ab9c, inset 0 0 0 3px #343b34, 0 1.5rem 4.5rem -.85rem #040e0acc;
+  padding: var(--rim); border-radius: var(--corner);
+  background: linear-gradient(107deg,#444644,#d3d1c9 2%,#646662 6%,#303231 20%,#999a92 48%,#343633 74%,#93948b 96%,#d8d7ce 99%,#545650);
+  box-shadow: inset 0 0 0 1px #bcbcb4, inset 0 0 0 3px #555752, inset 0 0 0 4px #95968f, 0 1.5rem 4.5rem -.85rem #040e0acc;
 }
 .device::before, .device::after {
   content: ""; position: absolute; z-index: -1; width: 3px; background: #5a6157; border-radius: 2px;
@@ -65,10 +66,28 @@ h1 {
 .device::before {inset: 18% auto auto -2px; height: 2rem; box-shadow: 0 2.5rem #5a6157}
 .device::after {inset: 25% -2px auto auto; height: 3.25rem}
 .glass {
-  width: 100%; height: 100%; overflow: hidden; background: #121810;
-  border: .22rem solid #080e0b; border-radius: calc(2.45rem - var(--rim));
+  --phone-surface:#131711; --phone-ink:#e4e2d2;
+  display:grid; grid-template-rows:3rem minmax(0,1fr) 1.25rem; grid-template-columns:minmax(0,1fr);
+  width: 100%; height: 100%; overflow: hidden; background: var(--phone-surface); color:var(--phone-ink);
+  border: .28rem solid #090a09; border-radius: calc(var(--corner) - var(--rim));
 }
-#game {display: block; width: 100%; height: 100%; border: 0; background: #121810}
+.phone-status, .phone-home {pointer-events:none; user-select:none}
+.phone-status {position:relative; display:flex; align-items:center; justify-content:space-between; padding:0 8.5%; font:650 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.phone-time {letter-spacing:-.025em; text-align:center; width:2.8rem}
+.phone-indicators {display:block; width:clamp(3rem,16%,3.875rem); height:auto}
+.phone-island {
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:27%; max-width:6.5rem; height:1.7rem; border-radius:2rem;
+  background:#040504; box-shadow:inset 0 0 0 1px #111211;
+}
+.phone-island::after {
+  content:""; position:absolute; right:.5rem; top:50%; transform:translateY(-50%);
+  width:.48rem; height:.48rem; border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#354355,#10151e 38%,#090b0c 70%); box-shadow:0 0 0 2px #080909;
+}
+.phone-home {display:grid; place-items:center}
+.phone-home::after {content:""; width:32%; max-width:7.5rem; height:4px; background:currentColor; border-radius:2rem; opacity:.87}
+#game {display: block; width: 100%; height: 100%; min-height:0; border: 0; background: #121810}
 #game:focus-visible {outline-offset: -4px}
 .skip {
   position: fixed; z-index: 4; top: .5rem; left: .5rem; transform: translateY(-170%);
@@ -100,7 +119,7 @@ dialog::backdrop {background: #07130de3}
 @media (max-width: 47.99rem), (pointer: coarse) and (orientation: landscape) and (max-height: 38rem) {
   html, body {width: 100%; height: 100%; overflow: hidden; background: #121810}
   .stage {display: block; width: 100%; min-height: 0; height: 100vh; height: 100dvh; margin: 0; padding: 0}
-  .brief, .device::before, .device::after {display: none}
+  .brief, .device::before, .device::after, .phone-status, .phone-home {display: none}
   .device, .glass {display: block; width: 100%; height: 100%; aspect-ratio: auto; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none}
   .glass {padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px)}
   dialog {max-height: calc(100dvh - 1.5rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))}
