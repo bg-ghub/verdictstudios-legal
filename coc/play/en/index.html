@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://analytics.verdictstudios.be; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src https://analytics.verdictstudios.be; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="description" content="Discover Cassation or Cell: over 1,000 Belgian law questions with explanations and legal sources. Try 8 questions free in your browser.">
   <meta name="theme-color" content="#10271e">
   <title>Cassation or Cell — Belgian Legal Quiz | Verdict Studios</title>
@@ -37,6 +38,9 @@
   <!-- SEO_HEAD_END -->
   <link rel="icon" href="../assets/icon-192.png">
   <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../assets/analytics/analytics-consent.css">
+  <script src="../assets/analytics/analytics-config.js" defer></script>
+  <script src="../assets/analytics/analytics-consent.js" defer></script>
   <script src="../site.js" defer></script>
 </head>
 <body itemscope itemtype="https://schema.org/WebSite">
@@ -95,11 +99,11 @@
     <section class="get-section" aria-labelledby="get-title">
       <div class="get-intro"><p class="eyebrow" data-copy="full">The full game</p><h2 id="get-title" data-copy="getTitle">Take the courtroom with you.</h2></div>
       <div class="store-grid">
-        <article class="store-card"><p class="platform">iPhone &amp; iPad</p><h3>App Store</h3><p data-copy="iosBody">Free demo, with an optional one-time purchase to unlock the full game. See the current price on the App Store.</p><a class="button primary" href="https://apps.apple.com/be/app/id6790086255" target="_blank" rel="noopener noreferrer" data-copy="iosButton">View on the App Store</a></article>
-        <article class="store-card android-card"><p class="platform">Android</p><h3 data-copy="androidTitle">Test on Google Play</h3><p data-copy="androidBody">The Android version is still in closed testing. Sign up through the tester form for the conditions and installation instructions.</p><a class="button secondary" href="https://forms.gle/mKwj6xQWo4FjbQhSA" target="_blank" rel="noopener noreferrer" data-copy="androidButton">Become an Android tester</a></article>
+        <article class="store-card"><p class="platform">iPhone &amp; iPad</p><h3>App Store</h3><p data-copy="iosBody">Free demo, with an optional one-time purchase to unlock the full game. See the current price on the App Store.</p><a class="button primary" href="https://apps.apple.com/be/app/id6790086255" target="_blank" rel="noopener noreferrer" data-copy="iosButton" data-coc-analytics="store-ios">View on the App Store</a></article>
+        <article class="store-card android-card"><p class="platform">Android</p><h3 data-copy="androidTitle">Test on Google Play</h3><p data-copy="androidBody">The Android version is still in closed testing. Sign up through the tester form for the conditions and installation instructions.</p><a class="button secondary" href="https://forms.gle/mKwj6xQWo4FjbQhSA" target="_blank" rel="noopener noreferrer" data-copy="androidButton" data-coc-analytics="android-signup">Become an Android tester</a></article>
       </div>
     </section>
   </main>
-  <footer class="page-width footer" itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="Verdict Studios"><meta itemprop="url" content="https://verdictstudios.be/"><p data-copy="privacyNote">This page adds no analytics or advertising trackers.</p><div><a href="/" data-copy="privacy">Privacy and contact</a><span aria-hidden="true"> · </span><a itemprop="email" href="mailto:info@verdictstudios.be">info@verdictstudios.be</a></div><p class="fineprint" data-copy="independent">An independent game by Verdict Studios. Not affiliated with a government or university.</p></footer>
+  <footer class="page-width footer" itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="Verdict Studios"><meta itemprop="url" content="https://verdictstudios.be/"><p data-copy="privacyNote">Optional website statistics only after your consent. No advertising trackers.</p><div><a href="/" data-copy="privacy">Privacy and contact</a><span aria-hidden="true"> · </span><a itemprop="email" href="mailto:info@verdictstudios.be">info@verdictstudios.be</a></div><p class="fineprint" data-copy="independent">An independent game by Verdict Studios. Not affiliated with a government or university.</p></footer>
 </body>
 </html>

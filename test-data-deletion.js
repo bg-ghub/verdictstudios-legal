@@ -38,13 +38,60 @@ for (const lang of languages) {
       `https://verdictstudios.be/#${lang}`]) {
       assert.ok(section.includes(item), `${lang}: missing ${item}`);
     }
-    assert.doesNotMatch(section, /\b(?:30|60|90)\s*(?:days|dagen|jours|Tage)\b/i);
+    // Retention of the prepared optional counter is specified separately. Do
+    // not invent a 30/60/90-day deletion SLA for support or platform records.
+    const withoutPlannedAnalytics = section.replace(/<h3 id="analytics-delete-[^"]+">[\s\S]*?(?=<h2>2\.)/, '');
+    assert.doesNotMatch(withoutPlannedAnalytics, /\b(?:30|60|90)\s*(?:days|dagen|jours|Tage)\b/i);
+  });
+
+  test(`${lang}: future analytics withdrawal, verified hosting and retention are explicit`, () => {
+    const section = html.match(new RegExp(`<section id="${lang}"[^>]*>([\\s\\S]*?)</section>`))?.[1];
+    const planned = section?.match(new RegExp(`<h3 id="analytics-delete-${lang}">([\\s\\S]*?)<h3 id="website-delete-${lang}">`))?.[1];
+    assert.ok(planned, `${lang}: missing prepared analytics deletion section`);
+    for (const value of ['7', '30', '32', 'Hetzner', 'GmbH', '1.2.1', `https://verdictstudios.be/#analytics-${lang}`]) {
+      assert.ok(planned.includes(value), `${lang}: missing ${value}`);
+    }
+    const required = {
+      nl: [/nog niet actief/, /Instellingen/, /uitdrukkelijke toestemming/, /nog niet verzonden berichten/, /offline/, /afgeleverd bericht/, /geen gedeelde installatie-ID/, /fysiek verwijderd/, /geen serverback-ups of snapshots/, /Neurenberg, Duitsland \(EU\)/, /staat uit/],
+      fr: [/pas encore actifs/, /Réglages/, /consentement explicite/, /messages non envoyés/, /hors ligne/, /message déjà livré/, /pas d’identifiant d’installation/, /supprimé physiquement/, /aucune sauvegarde du serveur ni aucun instantané/, /Nuremberg, en Allemagne \(UE\)/, /est désactivé/],
+      de: [/noch nicht aktiv/, /Einstellungen/, /ausdrücklicher Einwilligung/, /unversandte Nachrichten/, /Offline-Zugang/, /zugestellte Nachrichten/, /keine gemeinsame Installations-ID/, /physisch\s+gelöscht/, /Server-Sicherungen oder Snapshots sind nicht eingerichtet/, /Nürnberg, Deutschland \(EU\)/, /ausgeschaltet/],
+      en: [/not yet active/, /Settings/, /explicit consent/, /delete unsent messages/, /offline access/, /message already delivered/, /no shared installation ID/, /physically removed/, /no server backups or snapshots/, /Nuremberg, Germany \(EU\)/, /switched off/],
+    };
+    for (const pattern of required[lang]) assert.match(planned, pattern, `${lang}: missing ${pattern}`);
+    assert.doesNotMatch(planned, /Before activation|Vóór activering|Avant toute activation|Vor Aktivierung/);
+  });
+
+  test(`${lang}: website consent withdrawal and pseudonymous-record deletion are distinguished`, () => {
+    const section = html.match(new RegExp(`<section id="${lang}"[^>]*>([\\s\\S]*?)</section>`))?.[1];
+    const website = section?.match(new RegExp(`<h3 id="website-delete-${lang}">([\\s\\S]*?)<h2>2\\.`))?.[1];
+    assert.ok(website, `${lang}: missing website deletion section`);
+    for (const value of ['Umami', '<code>/coc/</code>', '<code>/coc/play/</code>',
+      'Do Not Track', 'Global Privacy', '30', 'Hetzner', 'GmbH',
+      `https://verdictstudios.be/coc/?lang=${lang}`, `https://verdictstudios.be/#website-analytics-${lang}`]) {
+      assert.ok(website.includes(value), `${lang}: missing website deletion detail ${value}`);
+    }
+    const required = {
+      nl: [/staat\s+los van de voorbereide appmeting/, /<strong>Niet toestaan<\/strong>/, /<strong>Statistiekvoorkeuren<\/strong>/, /script laadt niet vóór toestemming/,
+        /laden zelf geen Umami/, /lokale browseropslag/, /niet automatisch nieuwe toestemming/,
+        /pseudonieme sessie/, /niet volledig anoniem/, /Ruwe IP-adressen/, /niet op naam of e-mailadres/],
+      fr: [/distincte de la mesure préparée pour l’app/, /<strong>Ne pas autoriser<\/strong>/, /<strong>Préférences statistiques<\/strong>/, /script ne charge pas avant consentement/,
+        /ne chargent pas Umami/, /stockage local/, /pas\s+automatiquement un nouveau consentement/,
+        /session pseudonyme/, /pas entièrement anonyme/, /adresses IP brutes/, /par nom ou courriel/],
+      de: [/von\s+der vorbereiteten App-Messung getrennt/, /<strong>Nicht erlauben<\/strong>/, /<strong>Statistik-Einstellungen<\/strong>/, /Skript lädt nicht vor Einwilligung/,
+        /laden kein Umami/, /lokalen Browserspeicher/, /nicht automatisch erneut eingewilligt/,
+        /pseudonyme Sitzung/, /nicht vollständig anonym/, /Rohe\s+IP-Adressen/,
+        /nicht\s+anhand eines Namens oder einer E-Mail-Adresse/],
+      en: [/separate from the prepared app measurement/, /<strong>Do not allow<\/strong>/, /<strong>Statistics preferences<\/strong>/, /script does not load before consent/,
+        /privacy policy do not load Umami/, /browser local storage/, /does not automatically grant fresh consent/,
+        /pseudonymous session/, /not fully anonymous/, /Raw IP addresses/, /cannot look up a visit by name or email/],
+    };
+    for (const pattern of required[lang]) assert.match(website, pattern, `${lang}: missing ${pattern}`);
   });
 }
 
 test('English deletion instructions distinguish device, platform and developer-held records', () => {
   const english = html.match(/<section id="en"[^>]*>([\s\S]*?)<\/section>/)[1];
-  for (const topic of [/6 November 2026/, /no Verdict Studios player account or server-side career database/,
+  for (const topic of [/28 November 2026/, /no Verdict Studios player account or server-side career database/,
     /not Offload App/, /backups must be managed separately/, /entitlement-cache entries may survive/,
     /does not erase store purchase history, revoke your unlock or refund/,
     /Leaving does not automatically delete your form responses/, /no passwords or payment-card details/,

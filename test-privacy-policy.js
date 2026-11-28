@@ -40,4 +40,75 @@ for (const lang of languages) {
     assert.doesNotMatch(section, /only an\s+anonymised statement|enkel een geanonimiseerde afrekening|seulement un décompte anonymisé|nur eine anonymisierte Abrechnung/i);
     assert.doesNotMatch(section, /use the career code|gebruikt u de carrièrecode|utilisez le code de carrière|verwenden Sie den\s+Laufbahn-Code/i);
   });
+
+  test(`${lang}: planned milestone analytics is explicit, optional and not presented as live`, () => {
+    const section = html.match(new RegExp(`<section id="${lang}" lang="${lang}">([\\s\\S]*?)</section>`))?.[1];
+    assert.ok(section);
+    const planned = section.match(new RegExp(`<h3 id="analytics-${lang}">([\\s\\S]*?)<h2>5\\.`))?.[1];
+    assert.ok(planned, `${lang}: missing versioned analytics section`);
+    for (const event of ['first_open', 'demo_started', 'demo_completed', 'unlock_screen_view', 'purchase_confirmed']) {
+      assert.ok(planned.includes(`<code>${event}</code>`), `${lang}: missing event ${event}`);
+    }
+    for (const reason of ['menu', 'demo_complete', 'locked_content']) {
+      assert.ok(planned.includes(`<code>${reason}</code>`), `${lang}: missing unlock reason ${reason}`);
+    }
+    for (const value of ['28', '2026', '50', '30', '7', 'HTTPS', 'Hetzner Online', 'GmbH', '1.2.1']) {
+      assert.ok(planned.includes(value), `${lang}: missing analytics detail ${value}`);
+    }
+    assert.doesNotMatch(planned, /AWS|Amazon Web Services|DynamoDB/);
+    const required = {
+      nl: [/nog niet actief/, /uitdrukkelijke\s+toestemming/, /niet delen/, /Instellingen/, /offline/, /willekeurige code/, /niet absoluut anoniem/, /30 dagen/, /7 dagen/, /niet\s+verzonden berichten/, /geen individuele bijdrage/, /Alleen deelnemers/],
+      fr: [/pas encore actifs/, /consentement\s+explicite/, /ne pas partager/, /Réglages/, /hors ligne/, /code aléatoire/, /absolument anonyme/, /30 jours/, /7 jours/, /messages non envoyés/, /contribution individuelle/, /Seules les personnes consentantes/],
+      de: [/noch nicht aktiv/, /ausdrückliche Einwilligung/, /nicht teilen/, /Einstellungen/, /offline/, /zufälliger Code/, /nicht als absolut anonym/, /30 Tage/, /7 Tagen/, /unversandte Nachrichten/, /einzelnen Beitrag/, /Nur einwilligende Nutzer/],
+      en: [/not yet active/, /explicit consent/, /do not share/, /Settings/, /offline/, /random code/, /not\s+describe this as absolutely anonymous/, /30 days/, /7 days/, /unsent messages/, /individual\s+contribution/, /Only consenting participants/],
+    };
+    for (const pattern of required[lang]) assert.match(planned, pattern, `${lang}: missing ${pattern}`);
+    const hosting = {
+      nl: [/Neurenberg, Duitsland \(EU\)/, /geen serverback-ups of snapshots/, /De dienst staat uit/],
+      fr: [/Nuremberg, en Allemagne \(UE\)/, /aucune sauvegarde du serveur ni aucun instantané/, /Il est désactivé/],
+      de: [/Nürnberg,\s+Deutschland \(EU\)/, /keine Server-Sicherungen oder Snapshots/, /Er ist ausgeschaltet/],
+      en: [/Nuremberg, Germany \(EU\)/, /no server\s+backups or snapshots/, /It is switched off/],
+    };
+    for (const pattern of hosting[lang]) assert.match(planned, pattern, `${lang}: missing verified hosting ${pattern}`);
+    assert.doesNotMatch(planned, /Before activation|Vóór activering|Avant toute activation|Vor Aktivierung/);
+  });
+
+  test(`${lang}: Umami web measurement is separate, consent-only and accurately pseudonymous`, () => {
+    const section = html.match(new RegExp(`<section id="${lang}"[^>]*>([\\s\\S]*?)</section>`))?.[1];
+    const website = section?.match(new RegExp(`<h3 id="website-analytics-${lang}">([\\s\\S]*?)<h3 id="support-${lang}">`))?.[1];
+    assert.ok(website, `${lang}: missing scoped website analytics section`);
+    for (const value of ['Umami', 'analytics.verdictstudios.be', '<code>/coc/</code>', '<code>/coc/play/</code>',
+      'Do Not Track', 'Global Privacy Control', '<code>#</code>', 'iOS', 'Android', 'HTTPS', 'Hetzner', '30',
+      `coc/delete-data/#website-delete-${lang}`]) {
+      assert.ok(website.includes(value), `${lang}: missing website detail ${value}`);
+    }
+    const required = {
+      nl: [/standaard staat de meting uit/, /<strong>Statistieken toestaan<\/strong>/, /<strong>Niet toestaan<\/strong>/, /<strong>Statistiekvoorkeuren<\/strong>/,
+        /geen Umami-aanvragen/, /privacyverklaring en de verwijderpagina laden geen Umami/,
+        /lokale browseropslag/, /niet in analyticscookies/, /dagelijks\s+wisselende pseudonieme sessie/,
+        /IP-adres tijdelijk/, /regio of stad/, /geen GPS/, /geen garantie van volledige anonimiteit/,
+        /niet gelogd/, /geen\s+sessieopnames/, /niet publiek gedeeld/, /niet op naam of e-mailadres/, /Android-testaanmelding/],
+      fr: [/désactivée par défaut/, /<strong>Autoriser les statistiques<\/strong>/, /<strong>Ne pas autoriser<\/strong>/, /<strong>Préférences statistiques<\/strong>/,
+        /Aucune requête Umami/, /Cette politique et la page de suppression ne chargent pas\s+Umami/,
+        /stockage local du navigateur/, /pas\s+dans des cookies d’analyse/, /session pseudonyme qui change chaque jour/,
+        /temporairement l’adresse IP/, /région ou une ville/, /pas une position GPS/,
+        /pas d’une garantie d’anonymat complet/, /pas journalisés/, /ni enregistrements de session/,
+        /sans partage public/, /par nom ou courriel/, /l’inscription au test Android/],
+      de: [/standardmäßig ist die Messung aus/, /<strong>Statistiken erlauben<\/strong>/, /<strong>Nicht erlauben<\/strong>/, /<strong>Statistik-Einstellungen<\/strong>/,
+        /keine Umami-Anfragen/, /Datenschutzerklärung und die Löschseite laden kein\s+Umami/,
+        /lokalen Browserspeicher/, /nicht in Analyse-Cookies/, /täglich wechselnde pseudonyme Sitzung/,
+        /IP-Adresse vorübergehend/, /Region oder Stadt/, /kein GPS/, /keine Garantie\s+vollständiger Anonymität/,
+        /nicht protokolliert/, /keine Sitzungsaufnahmen/, /nicht öffentlich\s+geteilt/,
+        /nicht\s+anhand eines Namens oder einer E-Mail-Adresse/, /Android-Testanmeldung/],
+      en: [/off by default/, /<strong>Allow statistics<\/strong>/, /<strong>Do not allow<\/strong>/, /<strong>Statistics preferences<\/strong>/,
+        /No Umami requests/, /privacy policy and the\s+deletion page do not load Umami/,
+        /browser local\s+storage/, /not analytics cookies/, /pseudonymous session that changes daily/,
+        /temporarily processes an IP address/, /region or city/, /not GPS/,
+        /not a guarantee of complete anonymity/, /raw web requests and message bodies are not logged/, /no session recordings/,
+        /not publicly shared/, /cannot look up a visit by name or email/, /Android test signup/],
+    };
+    for (const pattern of required[lang]) assert.match(website, pattern, `${lang}: missing ${pattern}`);
+    assert.doesNotMatch(website, /stats\.verdictstudios\.be/);
+    assert.doesNotMatch(website, /completely anonymous|volledig anoniem zonder|entièrement anonyme sans|vollständig anonym ohne/);
+  });
 }

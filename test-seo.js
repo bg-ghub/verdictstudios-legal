@@ -23,8 +23,15 @@ for(const lang of languages){
     assert.match(html,/href="\/" data-copy="privacy"/);
     assert.match(html,/itemscope itemtype="https:\/\/schema.org\/WebSite"/);
     assert.match(html,/itemprop="publisher" itemscope itemtype="https:\/\/schema.org\/Organization"/);
-    assert.match(html,/script-src 'self'; style-src 'self'/);
-    assert.match(html,/connect-src 'none'/);
+    const csp=html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/)?.[1];
+    assert.ok(csp,'missing Content-Security-Policy');
+    const directives=new Map(csp.split(';').map(part=>part.trim()).filter(Boolean).map(part=>{
+      const [name,...sources]=part.split(/\s+/);return [name,sources];
+    }));
+    assert.deepEqual(directives.get('script-src'),["'self'",'https://analytics.verdictstudios.be']);
+    assert.deepEqual(directives.get('connect-src'),['https://analytics.verdictstudios.be']);
+    assert.deepEqual(directives.get('style-src'),["'self'"]);
+    assert.doesNotMatch(csp,/\*/,'CSP must not allow wildcard sources');
     assert.doesNotMatch(html,/unsafe-inline|noindex|aggregateRating|reviewCount|google-analytics|googletagmanager/i);
     assert.match(html,/https:\/\/forms.gle\/mKwj6xQWo4FjbQhSA/);
     assert.match(html,/https:\/\/apps.apple.com\/be\/app\/id6790086255/);
