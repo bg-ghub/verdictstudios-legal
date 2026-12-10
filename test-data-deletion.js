@@ -48,7 +48,7 @@ for (const lang of languages) {
     const section = html.match(new RegExp(`<section id="${lang}"[^>]*>([\\s\\S]*?)</section>`))?.[1];
     const planned = section?.match(new RegExp(`<h3 id="analytics-delete-${lang}">([\\s\\S]*?)<h3 id="website-delete-${lang}">`))?.[1];
     assert.ok(planned, `${lang}: missing versioned analytics deletion section`);
-    for (const value of ['7', '30', '32', 'Hetzner', 'GmbH', '1.2.1', 'iOS 1.2.2', 'Android', 'TestFlight', `https://verdictstudios.be/#analytics-${lang}`]) {
+    for (const value of ['7', '30', '32', 'Hetzner', 'GmbH', '1.2.1', 'iOS 1.2.2', '1.2.3', 'Android', 'TestFlight', `https://verdictstudios.be/#analytics-${lang}`]) {
       assert.ok(planned.includes(value), `${lang}: missing ${value}`);
     }
     const required = {
