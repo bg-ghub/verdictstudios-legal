@@ -10,7 +10,7 @@
       featured: 'Ons eerste spel', gameTitle: 'Cassatie of Cel',
       gameDescription: 'Vier Belgische rechtbanken, echte rechtsvragen en telkens één antwoord dat standhoudt. Speel het eerste bedrijf gratis in je browser.',
       play: 'Speel de gratis demo', discover: 'Ontdek het spel', art: 'Een advocaat achter de gouden tralies van een cel',
-      studioTitle: 'Gemaakt in Gent.', studioDescription: 'Cassatie of Cel brengt spel en studie samen. Elke rechtsvraag verwijst naar de bijbehorende rechtsbron, zodat je ook ontdekt waarom een antwoord klopt.',
+      studioTitle: 'Gemaakt te Gent.', studioDescription: 'Cassatie of Cel brengt spel en studie samen. Elke rechtsvraag verwijst naar de bijbehorende rechtsbron, zodat je ook ontdekt waarom een antwoord klopt.',
       contactTitle: 'Schrijf ons.', contactDescription: 'Een vraag, een suggestie of iets dat niet werkt? Laat het ons weten.',
       privacy: 'Privacyverklaring', deletion: 'Gegevens verwijderen'
     },
