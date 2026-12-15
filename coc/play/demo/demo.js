@@ -47,8 +47,9 @@
     document.querySelector('meta[name="description"]').content = t.lede;
     frame.title = t.frame;
     document.querySelectorAll('[data-copy]').forEach(el => { el.textContent = t[el.dataset.copy]; });
+    document.querySelector('a.studio').href = '/?lang=' + lang;
     document.querySelectorAll('[data-home]').forEach(el => { el.href = '../' + lang + '/'; });
-    document.querySelector('#privacy').href = '/#' + lang;
+    document.querySelector('#privacy').href = '/privacy/#' + lang;
     window.CoCWebAnalytics?.setLanguage(lang);
   }
   function showMenu(trigger) {

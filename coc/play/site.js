@@ -74,6 +74,8 @@ for (const link of document.querySelectorAll('[data-lang]')) {
   if (link.dataset.lang === lang) link.setAttribute('aria-current','page');
 }
 for (const id of ['hero-demo','sample-demo']) document.getElementById(id).href = `${pagePrefix}demo/?lang=${lang}`;
+document.querySelector('a.studio').href = `/?lang=${lang}`;
+document.querySelector('a[data-copy="privacy"]').href = `/privacy/#${lang}`;
 document.getElementById('hero-image').alt = copy.image;
 document.getElementById('features').setAttribute('aria-label',copy.features);
 const video = document.getElementById('gameplay');

@@ -99,7 +99,7 @@
     const title=element('h2','coc-consent-title',copy.title);title.id='coc-consent-title';title.tabIndex=-1;
     const description=element('p','',copy.description),note=element('p','coc-consent-note',copy.note);
     const status=element('p','coc-consent-status',doNotTrack()?copy.dnt:allowed()?copy.on:copy.off);status.setAttribute('role','status');
-    const privacy=element('a','coc-consent-privacy',copy.privacy);privacy.href='/#'+language;
+    const privacy=element('a','coc-consent-privacy',copy.privacy);privacy.href='/privacy/#'+language;
     const choices=element('div','coc-consent-choices');
     for(const share of [true,false]){
       const button=element('button','coc-consent-choice',share?copy.yes:copy.no);button.type='button';

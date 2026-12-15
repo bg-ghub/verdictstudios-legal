@@ -3,6 +3,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
+const vm=require('node:vm');
 const base='https://verdictstudios.be/coc/play/';
 const languages=['nl','fr','de','en'];
 const names={nl:'Cassatie of Cel',fr:'Cassation ou Cachot',de:'Kassation oder Knast',en:'Cassation or Cell'};
@@ -20,7 +21,7 @@ for(const lang of languages){
     for(const alternate of languages)assert.ok(html.includes(`<link rel="alternate" hreflang="${alternate}" href="${base+alternate}/">`));
     assert.ok(html.includes(`<link rel="alternate" hreflang="x-default" href="${base}nl/">`));
     assert.match(html,/href="\.\.\/site.css"/);assert.match(html,/src="\.\.\/site.js"/);
-    assert.match(html,/href="\/" data-copy="privacy"/);
+    assert.match(html,new RegExp(`href="/privacy/#${lang}" data-copy="privacy"`));
     assert.match(html,/itemscope itemtype="https:\/\/schema.org\/WebSite"/);
     assert.match(html,/itemprop="publisher" itemscope itemtype="https:\/\/schema.org\/Organization"/);
     const csp=html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/)?.[1];
@@ -40,11 +41,16 @@ for(const lang of languages){
 
 test('root sitemap and robots reference real canonical files without blocking crawl resources',()=>{
   const robots=read('robots.txt'),sitemap=read('sitemap.xml');
-  assert.match(robots,/^User-agent: \*\nAllow: \/\n/m);
+  assert.match(robots,/^User-agent: \*\r?\nAllow: \/\r?\n/m);
   assert.match(robots,/Sitemap: https:\/\/verdictstudios.be\/sitemap.xml/);
   assert.doesNotMatch(robots,/Disallow:/i);
   const locations=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]);
-  assert.equal(locations.length,6);
+  assert.deepEqual(locations,[
+    'https://verdictstudios.be/',
+    'https://verdictstudios.be/privacy/',
+    'https://verdictstudios.be/coc/delete-data/',
+    ...languages.map(lang=>`${base+lang}/`),
+  ]);
   for(const url of locations){
     assert.equal(new URL(url).origin,'https://verdictstudios.be');
     assert.ok(fs.existsSync(path.join(__dirname,new URL(url).pathname,'index.html')),url);
@@ -56,9 +62,52 @@ test('old printed/shared paths remain compatible and legal URLs stay canonical',
   assert.match(read('coc/index.html'),/https:\/\/verdictstudios.be\/coc\/play\//);
   assert.match(read('play/index.html'),/https:\/\/verdictstudios.be\/coc\/play\//);
   assert.match(read('index.html'),/<link rel="canonical" href="https:\/\/verdictstudios.be\/">/);
+  assert.match(read('privacy/index.html'),/<link rel="canonical" href="https:\/\/verdictstudios.be\/privacy\/">/);
   assert.match(read('coc/delete-data/index.html'),/<link rel="canonical" href="https:\/\/verdictstudios.be\/coc\/delete-data\/">/);
   const script=read('coc/play/site.js');
   assert.match(script,/new URLSearchParams\(location.search\).get\('lang'\)/);
   assert.match(script,/const PUBLIC_BASE = 'https:\/\/verdictstudios.be\/coc\/play\/'/);
   assert.doesNotMatch(script,/fetch\(|XMLHttpRequest|sendBeacon|localStorage/);
+});
+
+test('default game and demo links go directly to the correct privacy language',()=>{
+  assert.match(read('coc/play/index.html'),/href="\/privacy\/#nl" data-copy="privacy"/);
+  assert.match(read('coc/play/demo/index.html'),/id="privacy" href="\/privacy\/#nl"/);
+  assert.ok(read('coc/play/site.js').includes('`/privacy/#${lang}`'),'game language switch must update privacy link');
+  assert.ok(read('coc/play/demo/demo.js').includes("'/privacy/#' + lang"),'demo privacy link must follow game language');
+});
+
+test('studio homepage links to the game and privacy without serving the policy body',()=>{
+  const homepage=read('index.html');
+  assert.ok(/<title>[^<]*Verdict Studios[^<]*<\/title>/.test(homepage),'missing studio page title');
+  assert.ok(/<a\b[^>]*\bhref="(?:https:\/\/verdictstudios\.be)?\/coc\/?(?:[?#][^"]*)?"/i.test(homepage),'missing direct game link');
+  assert.ok(/<a\b[^>]*\bhref="(?:https:\/\/verdictstudios\.be)?\/privacy\/(?:#[^"]*)?"/i.test(homepage),'missing privacy link');
+  assert.ok(!/id="(?:analytics|website-analytics|support)-(?:nl|fr|de|en)"|<h1[^>]*>\s*Privacyverklaring\s*<\/h1>/i.test(homepage),'privacy text belongs on /privacy/');
+  assert.ok(/<script\b[^>]*\bsrc="\/privacy-legacy\.js"[^>]*>/i.test(homepage),'legacy privacy script is missing');
+});
+
+test('legacy policy fragments still reach their original sections; other homepage links stay put',()=>{
+  const policy=read('privacy/index.html');
+  const script=read('privacy-legacy.js');
+  const oldFragments=languages.flatMap(lang=>[
+    lang,`analytics-${lang}`,`website-analytics-${lang}`,`support-${lang}`,
+  ]);
+  function run(hash){
+    const calls=[],listeners=new Map();
+    const location={hash,pathname:'/',replace:destination=>calls.push(destination)};
+    const window={location,addEventListener:(type,fn)=>listeners.set(type,fn)};
+    vm.runInNewContext(script,{window,location},{timeout:100});
+    return {location,calls,listeners};
+  }
+  for(const fragment of oldFragments){
+    assert.ok(policy.includes(`id="${fragment}"`),`missing original target: ${fragment}`);
+    assert.deepEqual(run(`#${fragment}`).calls,[`/privacy/#${fragment}`],fragment);
+  }
+  for(const hash of ['','#games','#studio','#top','#unrelated','#analytics-it','#nl/extra','#https://example.com/']){
+    assert.deepEqual(run(hash).calls,[],hash);
+  }
+  const active=run('#games');
+  active.location.hash='#analytics-en';
+  active.listeners.get('hashchange')?.();
+  assert.deepEqual(active.calls,['/privacy/#analytics-en']);
 });

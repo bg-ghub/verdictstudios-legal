@@ -5,19 +5,19 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, 'privacy', 'index.html'), 'utf8');
 const languages = ['nl', 'fr', 'de', 'en'];
 
 test('privacy page remains a public static HTML document with stable language anchors', () => {
   assert.match(html, /<meta charset="utf-8">/i);
-  assert.match(html, /<link rel="canonical" href="https:\/\/verdictstudios\.be\/">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/verdictstudios\.be\/privacy\/">/);
   assert.doesNotMatch(html, /<(?:script|iframe|form)\b/i);
   assert.doesNotMatch(html, /http-equiv="refresh"/i);
   assert.doesNotMatch(html, /noindex|google-analytics|googletagmanager|sendBeacon/i);
   assert.deepEqual([...html.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]), languages);
   for (const lang of languages) {
     assert.match(html, new RegExp(`href="#${lang}"`));
-    assert.match(html, new RegExp(`href="coc/delete-data/#${lang}"`));
+    assert.match(html, new RegExp(`href="/coc/delete-data/#${lang}"`));
   }
   for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
     assert.ok(!/^http:\/\//i.test(href), `insecure link: ${href}`);
@@ -79,7 +79,7 @@ for (const lang of languages) {
     assert.ok(website, `${lang}: missing scoped website analytics section`);
     for (const value of ['Umami', 'analytics.verdictstudios.be', '<code>/coc/</code>', '<code>/coc/play/</code>',
       'Do Not Track', 'Global Privacy Control', '<code>#</code>', 'iOS', 'Android', 'HTTPS', 'Hetzner', '30',
-      `coc/delete-data/#website-delete-${lang}`]) {
+      `/coc/delete-data/#website-delete-${lang}`]) {
       assert.ok(website.includes(value), `${lang}: missing website detail ${value}`);
     }
     const required = {

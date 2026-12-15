@@ -35,7 +35,7 @@ for (const lang of languages) {
       'mailto:info@verdictstudios.be', 'https://privacy.apple.com/',
       'https://play.google.com/games/profile',
       'https://support.google.com/googleplay/answer/9130646',
-      `https://verdictstudios.be/#${lang}`]) {
+      `https://verdictstudios.be/privacy/#${lang}`]) {
       assert.ok(section.includes(item), `${lang}: missing ${item}`);
     }
     // Retention of the prepared optional counter is specified separately. Do
@@ -48,7 +48,7 @@ for (const lang of languages) {
     const section = html.match(new RegExp(`<section id="${lang}"[^>]*>([\\s\\S]*?)</section>`))?.[1];
     const planned = section?.match(new RegExp(`<h3 id="analytics-delete-${lang}">([\\s\\S]*?)<h3 id="website-delete-${lang}">`))?.[1];
     assert.ok(planned, `${lang}: missing versioned analytics deletion section`);
-    for (const value of ['7', '30', '32', 'Hetzner', 'GmbH', '1.2.1', 'iOS 1.2.2', '1.2.3', 'Android', 'TestFlight', `https://verdictstudios.be/#analytics-${lang}`]) {
+    for (const value of ['7', '30', '32', 'Hetzner', 'GmbH', '1.2.1', 'iOS 1.2.2', '1.2.3', 'Android', 'TestFlight', `https://verdictstudios.be/privacy/#analytics-${lang}`]) {
       assert.ok(planned.includes(value), `${lang}: missing ${value}`);
     }
     const required = {
@@ -67,7 +67,7 @@ for (const lang of languages) {
     assert.ok(website, `${lang}: missing website deletion section`);
     for (const value of ['Umami', '<code>/coc/</code>', '<code>/coc/play/</code>',
       'Do Not Track', 'Global Privacy', '30', 'Hetzner', 'GmbH',
-      `https://verdictstudios.be/coc/?lang=${lang}`, `https://verdictstudios.be/#website-analytics-${lang}`]) {
+      `https://verdictstudios.be/coc/?lang=${lang}`, `https://verdictstudios.be/privacy/#website-analytics-${lang}`]) {
       assert.ok(website.includes(value), `${lang}: missing website deletion detail ${value}`);
     }
     const required = {
