@@ -2,7 +2,7 @@
 (() => {
   const copy = {
     nl: {
-      title: 'Verdict Studios — Onafhankelijke gamestudio in Gent',
+      title: 'Verdict Studios - Onafhankelijke gamestudio in Gent',
       skip: 'Naar de inhoud', navigation: 'Hoofdnavigatie', language: 'Taal', legal: 'Juridische informatie',
       gameNav: 'Het spel', studioNav: 'De studio', contact: 'Contact',
       location: 'Onafhankelijke gamestudio · Gent, België', headline: 'Spellen die je aan het denken zetten.',
@@ -15,7 +15,7 @@
       privacy: 'Privacyverklaring', deletion: 'Gegevens verwijderen'
     },
     fr: {
-      title: 'Verdict Studios — Studio indépendant de jeux vidéo à Gand',
+      title: 'Verdict Studios - Studio indépendant de jeux vidéo à Gand',
       skip: 'Aller au contenu', navigation: 'Navigation principale', language: 'Langue', legal: 'Informations légales',
       gameNav: 'Le jeu', studioNav: 'Le studio', contact: 'Contact',
       location: 'Studio indépendant de jeux vidéo · Gand, Belgique', headline: 'Des jeux qui font réfléchir.',
@@ -28,7 +28,7 @@
       privacy: 'Politique de confidentialité', deletion: 'Supprimer vos données'
     },
     de: {
-      title: 'Verdict Studios — Unabhängiges Spielestudio in Gent',
+      title: 'Verdict Studios - Unabhängiges Spielestudio in Gent',
       skip: 'Zum Inhalt', navigation: 'Hauptnavigation', language: 'Sprache', legal: 'Rechtliche Informationen',
       gameNav: 'Das Spiel', studioNav: 'Das Studio', contact: 'Kontakt',
       location: 'Unabhängiges Spielestudio · Gent, Belgien', headline: 'Spiele, die zum Nachdenken anregen.',
@@ -41,7 +41,7 @@
       privacy: 'Datenschutzerklärung', deletion: 'Daten löschen'
     },
     en: {
-      title: 'Verdict Studios — Independent game studio in Ghent',
+      title: 'Verdict Studios - Independent game studio in Ghent',
       skip: 'Skip to content', navigation: 'Main navigation', language: 'Language', legal: 'Legal information',
       gameNav: 'The game', studioNav: 'The studio', contact: 'Contact',
       location: 'Independent game studio · Ghent, Belgium', headline: 'Games that make you think.',
