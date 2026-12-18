@@ -52,7 +52,7 @@ for (const lang of languages) {
     for (const reason of ['menu', 'demo_complete', 'locked_content']) {
       assert.ok(planned.includes(`<code>${reason}</code>`), `${lang}: missing unlock reason ${reason}`);
     }
-    for (const value of ['28', '2026', '50', '30', '7', 'HTTPS', 'Hetzner Online', 'GmbH', '1.2.1', 'iOS 1.2.2', '1.2.3', 'Android', 'TestFlight']) {
+    for (const value of ['28', '2026', '50', '30', '7', 'HTTPS', 'Hetzner Online', 'GmbH', '1.2.1', 'iOS 1.2.2', '1.2.3', '1.2.4', 'Android', 'TestFlight']) {
       assert.ok(planned.includes(value), `${lang}: missing analytics detail ${value}`);
     }
     assert.doesNotMatch(planned, /AWS|Amazon Web Services|DynamoDB/);
