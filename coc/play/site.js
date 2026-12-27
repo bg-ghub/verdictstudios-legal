@@ -160,11 +160,11 @@ if (!isStaticLanguage) {
   const video = document.getElementById('gameplay');
   const track = document.getElementById('video-track');
   const trailer = `video/trailer-${lang}`;
-  video.poster = `${trailer}.jpg?v=129`;
+  video.poster = `${trailer}.jpg?v=130`;
   video.setAttribute('aria-label',copy.videoLabel);
-  document.getElementById('video-source').src = `${trailer}.mp4?v=129`;
+  document.getElementById('video-source').src = `${trailer}.mp4?v=130`;
   track.srclang = lang;
   track.label = copy.language;
-  track.src = `${trailer}.vtt?v=129`;
+  track.src = `${trailer}.vtt?v=130`;
   video.load();
 }

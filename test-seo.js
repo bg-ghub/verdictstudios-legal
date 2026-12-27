@@ -39,10 +39,10 @@ for(const lang of languages){
     for(const alternate of languages)assert.ok(html.includes(`<link rel="alternate" hreflang="${alternate}" href="${base+alternate}/">`));
     assert.ok(html.includes(`<link rel="alternate" hreflang="x-default" href="${base}nl/">`));
     assert.ok(html.includes('href="../site.css?v=129"'));
-    assert.ok(html.includes('src="../site.js?v=129"'));
+    assert.ok(html.includes('src="../site.js?v=130"'));
     for(const ext of ['jpg','mp4','vtt']){
       const file=`video/trailer-${lang}.${ext}`;
-      assert.ok(html.includes(`../${file}?v=129`));
+      assert.ok(html.includes(`../${file}?v=130`));
       assert.ok(fs.statSync(path.join(__dirname,'coc/play',file)).size>100);
     }
     assert.ok(html.includes(`srclang="${lang}"`));
