@@ -60,7 +60,7 @@
   for (const element of document.querySelectorAll('[data-alt]')) element.alt = chosen[element.dataset.alt];
   const routes = {
     home: lang === 'nl' ? '/' : '/?lang=' + lang,
-    game: lang === 'nl' ? '/coc/' : '/coc/play/' + lang + '/',
+    game: '/coc/play/' + lang + '/',
     demo: '/coc/play/demo/?lang=' + lang,
     privacy: '/privacy/#' + lang,
     deletion: '/coc/delete-data/#' + lang

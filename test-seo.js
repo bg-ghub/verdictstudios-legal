@@ -38,7 +38,9 @@ for(const lang of languages){
     assert.match(html,/<meta name="description" content=".{80,200}">/);
     for(const alternate of languages)assert.ok(html.includes(`<link rel="alternate" hreflang="${alternate}" href="${base+alternate}/">`));
     assert.ok(html.includes(`<link rel="alternate" hreflang="x-default" href="${base}nl/">`));
-    assert.match(html,/href="\.\.\/site.css"/);assert.match(html,/src="\.\.\/site.js"/);
+    assert.ok(html.includes('href="../site.css?v=128"'));
+    assert.ok(html.includes('src="../site.js?v=128"'));
+    assert.ok(html.includes('src="../assets/icon-192.png?v=128"'));
     assert.match(html,new RegExp(`href="/privacy/#${lang}" data-copy="privacy"`));
     assert.match(html,/itemscope itemtype="https:\/\/schema.org\/WebSite"/);
     assert.match(html,/itemprop="publisher" itemscope itemtype="https:\/\/schema.org\/Organization"/);
