@@ -39,7 +39,7 @@ for(const lang of languages){
     for(const alternate of languages)assert.ok(html.includes(`<link rel="alternate" hreflang="${alternate}" href="${base+alternate}/">`));
     assert.ok(html.includes(`<link rel="alternate" hreflang="x-default" href="${base}nl/">`));
     assert.ok(html.includes('href="../site.css?v=129"'));
-    assert.ok(html.includes('src="../site.js?v=130"'));
+    assert.ok(html.includes('src="../site.js?v=131"'));
     for(const ext of ['jpg','mp4','vtt']){
       const file=`video/trailer-${lang}.${ext}`;
       assert.ok(html.includes(`../${file}?v=130`));
@@ -47,7 +47,7 @@ for(const lang of languages){
     }
     assert.ok(html.includes(`srclang="${lang}"`));
     assert.doesNotMatch(html,/<video[^>]*\bautoplay\b/);
-    assert.match(html,/Geen abonnement|Sans abonnement|Kein Abo|No subscription/);
+    assert.match(html,/data-copy="full">[^<]*(?:tijdelijk gratis|temporairement gratuit|für kurze Zeit kostenlos|temporarily free)\./);
     assert.ok(html.includes('src="../assets/icon-192.png?v=128"'));
     assert.match(html,new RegExp(`href="/privacy/#${lang}" data-copy="privacy"`));
     assert.match(html,/itemscope itemtype="https:\/\/schema.org\/WebSite"/);
@@ -66,6 +66,15 @@ for(const lang of languages){
     assert.match(html,/https:\/\/apps.apple.com\/be\/app\/id6790086255/);
   });
 }
+
+test('public offers describe the game and demo without subscription messaging',()=>{
+  const files=['index.html','studio.js','coc/play/index.html','coc/play/site.js',
+    'coc/play/demo/index.html','coc/play/demo/demo.js','coc/play/demo/game.html',
+    ...languages.flatMap(lang=>['coc/play/'+lang+'/index.html','coc/play/video/promo-'+lang+'.vtt','play/video/promo-'+lang+'.vtt'])];
+  for(const file of files)assert.doesNotMatch(read(file),/abonnement|\bAbo\b|subscription/i,file);
+  assert.match(read('index.html'),/data-copy="scope">In de webdemo speel je alleen het eerste bedrijf\./);
+  assert.match(read('coc/play/demo/index.html'),/data-copy="full">Het volledige spel is nu tijdelijk gratis\./);
+});
 
 test('social cards are linked directly in static HTML for crawlers',()=>{
   for(const [page,key] of [['index.html','studio'],['coc/play/demo/index.html','nl'],['coc/play/index.html','nl'],...languages.map(l=>['coc/play/'+l+'/index.html',l])]){

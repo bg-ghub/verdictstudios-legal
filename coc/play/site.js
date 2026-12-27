@@ -3,7 +3,7 @@ const COPY = {
   nl: {
     name:'Cassatie of Cel', subtitle:'Dé Belgische rechtsquiz', skip:'Naar de inhoud',
     intro:'Je tegenstander pleit. Vier antwoorden liggen voor je. Slechts één houdt stand. Kies je verkeerd? Dan ga jij de cel in.',
-    try:'Speel het eerste bedrijf', download:'Naar de app', full:'Het volledige spel is nu tijdelijk gratis.', noSubscription:'Geen abonnement.',
+    try:'Speel het eerste bedrijf', download:'Naar de app', full:'Het volledige spel is nu tijdelijk gratis.',
     image:'Een advocaat grijpt de gouden tralies in een zonovergoten rechtszaal.', language:'Nederlands',
     features:'Zo speel je', tour:'In de rechtszaal', featuresTitle:'Van pleidooi tot vonnis.',
     caseTitle:'Kies je verweer.', caseBody:'Prik door het betoog van de tegenpartij. Twijfel je? Vraag de griffier om een hint.',
@@ -26,7 +26,7 @@ const COPY = {
   fr: {
     name:'Cassation ou Cachot', subtitle:'Le quiz du droit belge', skip:'Aller au contenu',
     intro:'La partie adverse plaide. Sur quatre arguments, un seul tient la route. Si vous vous trompez, c’est vous qui finissez au cachot.',
-    try:'Jouer au premier acte', download:'Voir l’app', full:'Le jeu complet est temporairement gratuit.', noSubscription:'Sans abonnement.',
+    try:'Jouer au premier acte', download:'Voir l’app', full:'Le jeu complet est temporairement gratuit.',
     image:'Dans une salle d’audience baignée de soleil, un avocat agrippe des barreaux dorés.', language:'Français',
     features:'Comment jouer', tour:'À l’audience', featuresTitle:'De la plaidoirie au jugement.',
     caseTitle:'Choisissez votre argument.', caseBody:'Repérez la faille dans la plaidoirie adverse. Un doute ? Demandez un indice au greffier.',
@@ -49,7 +49,7 @@ const COPY = {
   de: {
     name:'Kassation oder Knast', subtitle:'Das Quiz zum belgischen Recht', skip:'Zum Inhalt',
     intro:'Die Gegenseite plädiert. Von vier Argumenten hält nur eines stand. Liegst du falsch, landest du selbst im Knast.',
-    try:'Ersten Akt spielen', download:'Zur App', full:'Das komplette Spiel ist jetzt für kurze Zeit kostenlos.', noSubscription:'Kein Abo.',
+    try:'Ersten Akt spielen', download:'Zur App', full:'Das komplette Spiel ist jetzt für kurze Zeit kostenlos.',
     image:'Ein Anwalt greift im sonnendurchfluteten Gerichtssaal nach goldenen Gitterstäben.', language:'Deutsch',
     features:'So spielst du', tour:'Im Gerichtssaal', featuresTitle:'Vom Plädoyer zum Urteil.',
     caseTitle:'Wähle dein Argument.', caseBody:'Finde die Schwachstelle im Plädoyer der Gegenseite. Du bist unsicher? Bitte die Geschäftsstelle um einen Hinweis.',
@@ -72,7 +72,7 @@ const COPY = {
   en: {
     name:'Cassation or Cell', subtitle:'The Belgian legal quiz', skip:'Skip to content',
     intro:'Opposing counsel makes their case. You have four arguments, but only one holds up in court. Get it wrong and you’re the one behind bars.',
-    try:'Play the first act', download:'Get the app', full:'The full game is temporarily free.', noSubscription:'No subscription.',
+    try:'Play the first act', download:'Get the app', full:'The full game is temporarily free.',
     image:'A lawyer grips golden bars in a sunlit courtroom.', language:'English',
     features:'How to play', tour:'In the courtroom', featuresTitle:'From argument to verdict.',
     caseTitle:'Choose your defence.', caseBody:'Find the flaw in the other side’s argument. Stuck? Ask the clerk for a hint.',
