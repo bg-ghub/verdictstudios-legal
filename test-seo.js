@@ -9,6 +9,22 @@ const languages=['nl','fr','de','en'];
 const names={nl:'Cassatie of Cel',fr:'Cassation ou Cachot',de:'Kassation oder Knast',en:'Cassation or Cell'};
 const read=file=>fs.readFileSync(path.join(__dirname,file),'utf8');
 
+test('seasonal key art uses the widescreen asset only during the Brussels holiday window',()=>{
+  const script=read('holiday-art-2026.js');
+  for(const file of ['index.html','coc/play/index.html',...languages.map(l=>'coc/play/'+l+'/index.html')]){
+    const html=read(file);
+    assert.ok(html.includes('src="/holiday-art-2026.js?v=2"'));
+    assert.ok(html.includes('assets/court-gold.webp'));
+  }
+  for(const [date,seasonal] of [['2026-12-22T22:59:59Z',false],['2026-12-22T23:00:00Z',true],['2027-01-06T22:59:59Z',true],['2027-01-06T23:00:00Z',false]]){
+    const art={src:'evergreen'};
+    class Image { set src(value){this.loaded=value;this.onload();} get src(){return this.loaded;} }
+    vm.runInNewContext(script,{Image,Date:{now:()=>Date.parse(date),parse:Date.parse},document:{documentElement:{lang:'nl'},querySelector:()=>art}},{timeout:1000});
+    assert.equal(art.src,seasonal?'/coc/play/assets/court-gold-santa-2026.webp':'evergreen');
+    if(seasonal)assert.ok(fs.existsSync(path.join(__dirname,art.src)));
+  }
+});
+
 for(const lang of languages){
   test(`${lang}: real localized HTML, canonical/social metadata and reciprocal language links`,()=>{
     const html=read(`coc/play/${lang}/index.html`);

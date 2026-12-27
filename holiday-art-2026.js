@@ -20,5 +20,5 @@
     art.alt = descriptions[document.documentElement.lang] || descriptions.nl;
   };
   // If the seasonal image is unavailable, the original stays visible.
-  holiday.src = '/coc/play/assets/lawyer-santa-2026.webp';
+  holiday.src = '/coc/play/assets/court-gold-santa-2026.webp';
 })();
