@@ -86,13 +86,15 @@
     if (!doc) return;
     const palette = frame.contentWindow.getComputedStyle(doc);
     const glass = frame.parentElement;
-    glass.style.setProperty('--phone-surface', palette.getPropertyValue('--bg'));
+    glass.style.setProperty('--phone-surface', palette.getPropertyValue('--panel'));
     glass.style.setProperty('--phone-ink', palette.getPropertyValue('--ink'));
   }
   frame.addEventListener('load', () => {
     langObserver?.disconnect();
     const gameDocument = frame.contentDocument?.documentElement;
     if (!gameDocument) return;
+    // The host alone owns real device cutouts and the desktop preview chrome.
+    gameDocument.setAttribute('data-web-embedded', '');
     // The game owns language and appearance. Match the decorative safe areas
     // to its actual palette (classic/modern and light/dark) without reading saves.
     const update = () => {
@@ -121,5 +123,5 @@
     }
   });
   localize();
-  frame.src = 'game.html?lang=' + lang + '&v=gold3';
+  frame.src = 'game.html?lang=' + lang + '&v=gold4';
 })();

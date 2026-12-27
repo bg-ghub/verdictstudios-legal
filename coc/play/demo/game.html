@@ -980,6 +980,25 @@ footer{margin-top:30px;text-align:center;font-family:var(--f-body);font-style:it
   html {scrollbar-width:thin; scrollbar-color:var(--muted) var(--bg)}
 }
 html body { padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px); }
+/* The glass and the game are one continuous surface. In an iframe its host
+   already reserves the safe area. A standalone game still uses its own insets. */
+html[data-web-embedded] {
+  --safe-area-inset-top:0px; --safe-area-inset-bottom:0px;
+  --safe-area-inset-left:0px; --safe-area-inset-right:0px;
+}
+html[data-web-embedded] body { padding:0; }
+@media (max-width: 47.99rem), (pointer:coarse) and (hover:none) {
+  html, html body { background:var(--panel); scrollbar-color:var(--line) var(--panel); }
+  body .wrap, body .wrap.center-view { padding:0; max-width:none; }
+  #screen > .panel, #screen > .panel#casepanel {
+    border:0; border-radius:0; box-shadow:none; max-width:none; margin:0;
+    padding:clamp(12px,4vw,22px);
+  }
+  #screen > .panel.title-panel { background-image:none; }
+  [data-style="modern"] #screen > .title-panel {
+    background-image:radial-gradient(ellipse 75% 150px at 50% 150px,var(--portrait-light),transparent);
+  }
+}
 .web-act-links .btn { display:flex; align-items:center; justify-content:center; box-sizing:border-box; text-align:center; text-decoration:none; }
 .web-act-site { display:inline-block; margin:.5rem 0 0; padding:.65rem .9rem; min-height:44px; background:transparent; border:none; font:inherit; font-size:.9rem; color:var(--muted); text-decoration:underline; cursor:pointer; }
 .web-act-site:focus-visible { outline:2px solid var(--brass); outline-offset:2px; }

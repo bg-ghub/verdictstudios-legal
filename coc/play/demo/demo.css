@@ -51,35 +51,35 @@ h1 {
   border: 0; border-radius: 0; background: transparent;
 }
 .device {
-  --rim: .42rem;
-  --corner: clamp(2.8rem,4vw,3.55rem);
+  --rim: 3px;
+  --corner: min(4.15rem, max(2.85rem, 6.6svh));
   justify-self: center; position: relative; isolation: isolate;
-  width: min(100%, 25.6rem, max(20rem, calc(48.5vh - 1.46rem)));
-  width: min(100%, 25.6rem, max(20rem, calc(48.5svh - 1.46rem)));
-  aspect-ratio: 390 / 804;
+  width: min(100%, 27.5rem, max(20rem, 44vh));
+  width: min(100%, 27.5rem, max(20rem, 44svh));
+  aspect-ratio: 440 / 936;
   padding: var(--rim); border-radius: var(--corner);
-  background: linear-gradient(107deg,#444644,#d3d1c9 2%,#646662 6%,#303231 20%,#999a92 48%,#343633 74%,#93948b 96%,#d8d7ce 99%,#545650);
-  box-shadow: inset 0 0 0 1px #bcbcb4, inset 0 0 0 3px #555752, inset 0 0 0 4px #95968f, 0 1.5rem 4.5rem -.85rem #040e0acc;
+  background: linear-gradient(132deg,#e1e4e6 0%,#656e74 9%,#24292d 22%,#49535b 48%,#191e22 72%,#7a8084 96%,#d8dee0);
+  box-shadow: inset 0 0 0 1px #ffffff38,0 0 0 1px #000b,0 1.7rem 3.5rem -1.2rem #000b;
 }
 .device::before, .device::after {
-  content: ""; position: absolute; z-index: -1; width: 3px; background: #5a6157; border-radius: 2px;
+  content: ""; position: absolute; z-index: -1; width: 3px; background: linear-gradient(90deg,#9aa2a6,#303b40 70%); border-radius: 2px;
 }
-.device::before {inset: 18% auto auto -2px; height: 2rem; box-shadow: 0 2.5rem #5a6157}
-.device::after {inset: 25% -2px auto auto; height: 3.25rem}
+.device::before {inset: 22% auto auto -3px; height: 6%; box-shadow: 0 4.2rem #525b61}
+.device::after {inset: 27% -3px auto auto; height: 9%}
 .glass {
   --phone-surface:#061713; --phone-ink:#fff3da;
-  display:grid; grid-template-rows:3rem minmax(0,1fr) 1.25rem; grid-template-columns:minmax(0,1fr);
+  display:grid; grid-template-rows:6.25% minmax(0,1fr) 2.85%; grid-template-columns:minmax(0,1fr);
   width: 100%; height: 100%; overflow: hidden; background: var(--phone-surface); color:var(--phone-ink);
-  border: .28rem solid #090a09; border-radius: calc(var(--corner) - var(--rim));
+  border: 5px solid #030405; border-radius: calc(var(--corner) - var(--rim));
 }
 .phone-status, .phone-home {pointer-events:none; user-select:none}
-.phone-status {position:relative; display:flex; align-items:center; justify-content:space-between; padding:0 8.5%; font:650 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.phone-status {position:relative; display:flex; align-items:center; justify-content:space-between; padding:0 9.5%; font:650 16px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .phone-time {letter-spacing:-.025em; text-align:center; width:2.8rem}
-.phone-indicators {display:block; width:clamp(3rem,16%,3.875rem); height:auto}
+.phone-indicators {display:block; width:clamp(3rem,19%,4.3rem); height:auto}
 .phone-island {
   position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
-  width:27%; max-width:6.5rem; height:1.7rem; border-radius:2rem;
-  background:#040504; box-shadow:inset 0 0 0 1px #111211;
+  width:29%; aspect-ratio:3.72; border-radius:2rem;
+  background:#010102; box-shadow:0 1px 0 #ffffff09;
 }
 .phone-island::after {
   content:""; position:absolute; right:.5rem; top:50%; transform:translateY(-50%);
@@ -117,7 +117,7 @@ dialog::backdrop {background: #07130de3}
 }
 /* A phone already supplies its own frame. Leave all of the available screen to
    the actual game, with a single scroll surface inside the player. */
-@media (max-width: 47.99rem), (pointer: coarse) and (orientation: landscape) and (max-height: 38rem) {
+@media (max-width: 47.99rem), (pointer: coarse) and (hover: none) {
   html, body {width: 100%; height: 100%; overflow: hidden; background: #121810}
   .stage {display: block; width: 100%; min-height: 0; height: 100vh; height: 100dvh; margin: 0; padding: 0}
   .brief, .device::before, .device::after, .phone-status, .phone-home {display: none}
