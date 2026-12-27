@@ -5,31 +5,35 @@
   const COPY = {
     nl: {
       brand:'Cassatie of Cel', title:'Speel het eerste bedrijf', kicker:'Cassatie of Cel · Gratis webdemo',
-      heading:'Pleit je eerste zaak.', lede:'Twee zaken, dan de confrontatie met de Notoire Querulant. Speel hetzelfde eerste bedrijf als in de app, met dezelfde hulplijnen en gunsten.',
+      heading:'Pleit je eerste zaak.', lede:'Speel het eerste bedrijf of oefen met 50 studievragen. Zet in Opties de muziek aan om de soundtrack te horen.',
+      full:'Het volledige spel is nu tijdelijk gratis. Geen abonnement.',
       progress:'Je voortgang blijft in deze browser en gaat niet mee naar de app.', about:'Over het spel',
       options:'Website en privacy', close:'Terug naar het spel', privacy:'Privacy en contact', skip:'Naar het spel',
-      frame:'Cassatie of Cel — speelbaar eerste bedrijf'
+      frame:'Cassatie of Cel - speelbaar eerste bedrijf'
     },
     fr: {
       brand:'Cassation ou Cachot', title:'Jouer au premier acte', kicker:'Cassation ou Cachot · Démo gratuite',
-      heading:'Plaidez votre première affaire.', lede:'Deux affaires à plaider, puis le Plaideur Acharné à affronter. Jouez au même premier acte que dans l’application, avec les mêmes aides et faveurs.',
+      heading:'Plaidez votre première affaire.', lede:'Jouez au premier acte ou révisez avec 50 questions. Pour écouter la bande originale, activez la musique dans les options.',
+      full:'Le jeu complet est temporairement gratuit. Sans abonnement.',
       progress:'Votre progression reste dans ce navigateur et n’est pas transférée à l’application.', about:'À propos du jeu',
       options:'Site et confidentialité', close:'Revenir au jeu', privacy:'Confidentialité et contact', skip:'Accéder au jeu',
-      frame:'Cassation ou Cachot — premier acte jouable'
+      frame:'Cassation ou Cachot - premier acte jouable'
     },
     de: {
       brand:'Kassation oder Knast', title:'Den ersten Akt spielen', kicker:'Kassation oder Knast · Kostenlose Web-Demo',
-      heading:'Plädiere in deinem ersten Fall.', lede:'Zwei Fälle, dann trittst du gegen den Notorischen Querulanten an. Spiele denselben ersten Akt wie in der App – mit denselben Hilfen und Gefälligkeiten.',
+      heading:'Plädiere in deinem ersten Fall.', lede:'Spiele den ersten Akt oder übe mit 50 Fragen. Wenn du den Soundtrack hören möchtest, schalte in den Optionen die Musik ein.',
+      full:'Das komplette Spiel ist jetzt für kurze Zeit kostenlos. Kein Abo.',
       progress:'Dein Fortschritt bleibt in diesem Browser und wird nicht in die App übernommen.', about:'Über das Spiel',
       options:'Website und Datenschutz', close:'Zurück zum Spiel', privacy:'Datenschutz und Kontakt', skip:'Zum Spiel',
-      frame:'Kassation oder Knast — spielbarer erster Akt'
+      frame:'Kassation oder Knast - spielbarer erster Akt'
     },
     en: {
       brand:'Cassation or Cell', title:'Play the first act', kicker:'Cassation or Cell · Free web demo',
-      heading:'Plead your first case.', lede:'Two cases, then a hearing against the Notorious Querulant. Play the same first act as in the app, with the same lifelines and favours.',
+      heading:'Plead your first case.', lede:'Play the first act or practise with 50 study questions. To hear the soundtrack, turn on music in Options.',
+      full:'The full game is temporarily free. No subscription.',
       progress:'Your progress stays in this browser. It doesn’t carry over to the app.', about:'About the game',
       options:'Website and privacy', close:'Back to the game', privacy:'Privacy and contact', skip:'Skip to game',
-      frame:'Cassation or Cell — playable first act'
+      frame:'Cassation or Cell - playable first act'
     }
   };
   const supported = value => Object.hasOwn(COPY, value);
@@ -43,12 +47,13 @@
   function localize() {
     const t = COPY[lang];
     document.documentElement.lang = lang;
-    document.title = t.brand + ' — ' + t.title;
+    document.title = t.brand + ' - ' + t.title;
     document.querySelector('meta[name="description"]').content = t.lede;
     frame.title = t.frame;
     document.querySelectorAll('[data-copy]').forEach(el => { el.textContent = t[el.dataset.copy]; });
     document.querySelector('a.studio').href = '/?lang=' + lang;
     document.querySelectorAll('[data-home]').forEach(el => { el.href = '../' + lang + '/'; });
+    document.querySelector('[data-app]').href = '../' + lang + '/#app';
     document.querySelector('#privacy').href = '/privacy/#' + lang;
     window.CoCWebAnalytics?.setLanguage(lang);
   }
@@ -116,5 +121,5 @@
     }
   });
   localize();
-  frame.src = 'game.html?lang=' + lang;
+  frame.src = 'game.html?lang=' + lang + '&v=gold1';
 })();

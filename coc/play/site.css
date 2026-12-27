@@ -94,6 +94,17 @@ h3 { font-size: clamp(1.55rem, 2.2vw, 2rem); line-height: 1.13; letter-spacing: 
 .secondary { background: #0617139c; box-shadow: inset 0 0 0 1px #efd39ba6; }
 .secondary:hover { color: var(--ivory); background: #183229; }
 
+.recruit {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+  gap: clamp(1.1rem, 2.5vw, 2rem); max-width: 70rem; margin-top: 1.5rem;
+  padding: clamp(1.2rem, 2.5vw, 2rem); scroll-margin-top: 1.5rem;
+  border: 1px solid #efc97966; border-radius: 1.15rem; background: var(--ink);
+}
+.app-icon { display: block; border-radius: 22%; }
+.recruit h2 { font-size: clamp(1.65rem, 2.8vw, 2.3rem); margin: 0 0 .4rem; letter-spacing: -.03em; }
+.recruit p { max-width: 37rem; color: var(--muted); text-wrap: pretty; }
+.recruit .button { max-width: 100%; }
+
 /* The same opt-in controls as the other pages, with equal visual weight. */
 .coc-consent {
   width: min(86%, 70rem); margin: 1.75rem auto 0; padding: 1.35rem 1.6rem;
@@ -118,13 +129,17 @@ h3 { font-size: clamp(1.55rem, 2.2vw, 2rem); line-height: 1.13; letter-spacing: 
 .scenes h3 { margin-top: 1.55rem; }
 .scenes p, .store-grid p, .sample p:not(.eyebrow) { color: var(--muted); margin-top: .8rem; text-wrap: pretty; }
 .preview-section { background: radial-gradient(ellipse at 70% 50%, #1c3e30, transparent 62%), var(--ink); }
-.preview { display: grid; grid-template-columns: 1fr 40%; align-items: center; gap: 8%; max-width: 60rem; }
+.preview { display: grid; grid-template-columns: minmax(0,1fr) 58%; align-items: center; gap: 6%; max-width: 76rem; }
 .sample > .button { margin-block: 1.7rem .22rem; }
 .sample .fineprint { max-width: 24rem; }
 .fineprint, figcaption { font-size: .88rem; color: var(--muted); }
-#watch { display: grid; justify-items: center; gap: 1.1rem; text-align: center; }
-#gameplay { width: min(100%, 19rem); background: var(--bg); }
-.app-icon { display: block; border-radius: 22%; margin: 0 auto 1.6rem; }
+#watch { display: grid; min-width: 0; justify-items: center; gap: 1.1rem; text-align: center; scroll-margin-top: 1rem; }
+#gameplay { width: 100%; aspect-ratio: 16 / 9; background: var(--bg); }
+#watch noscript a { color: var(--brass); text-decoration: underline; }
+html[data-page-language] #watch noscript { display: none; }
+@media (scripting: none) {
+  html:not([data-page-language]) #gameplay { display: none; }
+}
 .store-grid {
   display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 3rem;
   margin: 3.1rem auto 0; max-width: 60rem;
@@ -145,6 +160,8 @@ h3 { font-size: clamp(1.55rem, 2.2vw, 2rem); line-height: 1.13; letter-spacing: 
   .hero-art::after { background: linear-gradient(90deg, #031410ea 15%, #0314108f 49%, transparent 66%), linear-gradient(0deg, var(--bg), transparent 24%); }
   .actions .button { font-size: .9rem; padding-inline: .85rem; }
   .scenes { gap: 1.5rem; }
+  .preview { grid-template-columns: minmax(0,1fr); text-align: center; gap: 2.75rem; }
+  .sample .fineprint, .sample p { margin-inline: auto; max-width: 30rem; }
 }
 @media (max-width: 47rem) {
   .page-width, .coc-consent { width: 90%; }
@@ -162,6 +179,9 @@ h3 { font-size: clamp(1.55rem, 2.2vw, 2rem); line-height: 1.13; letter-spacing: 
   .intro { margin-inline: auto; font-size: 1rem; }
   .availability { font-size: .95rem; }
   .actions { justify-content: center; }
+  .recruit { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+  .recruit p { max-width: 28rem; }
+  .app-icon { width: 4rem; height: auto; }
   .coc-consent { padding: 1.1rem; }
   .coc-consent-choices { gap: .6rem; }
   .coc-consent .coc-consent-choice { padding-inline: .45rem; }
@@ -173,8 +193,7 @@ h3 { font-size: clamp(1.55rem, 2.2vw, 2rem); line-height: 1.13; letter-spacing: 
     scrollbar-color: #d3b576 #123329; scrollbar-width: thin;
   }
   .scenes li { flex: 0 0 min(90%, 19rem); scroll-snap-align: center; }
-  .preview, .store-grid { grid-template-columns: 1fr; text-align: center; gap: 2.75rem; }
-  .sample .fineprint, .sample p { margin-inline: auto; max-width: 27rem; }
+  .store-grid { grid-template-columns: minmax(0, 1fr); text-align: center; gap: 2.75rem; }
   .footer { gap: 0 1.2rem; }
 }
 @media (max-width: 23rem) {

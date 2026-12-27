@@ -25,23 +25,23 @@
   <meta property="og:locale:alternate" content="nl_BE">
   <meta property="og:locale:alternate" content="fr_BE">
   <meta property="og:locale:alternate" content="de_DE">
-  <meta property="og:image" content="https://verdictstudios.be/coc/play/assets/court-gold.webp">
-  <meta property="og:image:type" content="image/webp">
-  <meta property="og:image:width" content="1794">
-  <meta property="og:image:height" content="876">
-  <meta property="og:image:alt" content="A lawyer grips golden bars in a sunlit courtroom.">
+  <meta property="og:image" content="https://verdictstudios.be/coc/play/assets/social/en.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cassation or Cell. The lawyer holds a file and points at you.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cassation or Cell - Belgian Legal Quiz | Verdict Studios">
   <meta name="twitter:description" content="Play the first act of Cassation or Cell in your browser. The full game with 1,021 Belgian law questions is temporarily free in the app.">
-  <meta name="twitter:image" content="https://verdictstudios.be/coc/play/assets/court-gold.webp">
-  <meta name="twitter:image:alt" content="A lawyer grips golden bars in a sunlit courtroom.">
+  <meta name="twitter:image" content="https://verdictstudios.be/coc/play/assets/social/en.jpg">
+  <meta name="twitter:image:alt" content="Cassation or Cell. The lawyer holds a file and points at you.">
   <!-- SEO_HEAD_END -->
   <link rel="icon" href="../assets/icon-192.png?v=128">
   <link rel="stylesheet" href="../assets/analytics/analytics-consent.css">
-  <link rel="stylesheet" href="../site.css?v=128">
+  <link rel="stylesheet" href="../site.css?v=129">
   <script src="../assets/analytics/analytics-config.js" defer></script>
   <script src="../assets/analytics/analytics-consent.js" defer></script>
-  <script src="../site.js?v=128" defer></script>
+  <script src="../site.js?v=129" defer></script>
   <script src="/holiday-art-2026.js?v=2" defer></script>
 </head>
 <body itemscope itemtype="https://schema.org/WebSite">
@@ -67,13 +67,24 @@
           <p class="eyebrow" data-copy="subtitle">The Belgian legal quiz</p>
           <h1 id="app-title" data-copy="name">Cassation or Cell</h1>
           <p class="intro" data-copy="intro">Opposing counsel makes their case. You have four arguments, but only one holds up in court. Get it wrong and you’re the one behind bars.</p>
-          <p class="availability" data-copy="full">The full game is temporarily free.</p>
+          <p class="availability"><span data-copy="full">The full game is temporarily free.</span> <span data-copy="noSubscription">No subscription.</span></p>
           <div class="actions">
             <a class="button primary play" id="hero-demo" href="../demo/?lang=en" data-copy="try">Play the first act</a>
             <a class="button secondary" href="#app" data-copy="download">Get the app</a>
           </div>
         </div>
       </div>
+    </section>
+    <section id="android-test" class="recruit page-width" aria-labelledby="test-title" tabindex="-1">
+      <img class="app-icon" src="../assets/icon-192.png?v=128" width="80" height="80" alt="">
+      <div>
+        <h2 id="test-title" data-copy="androidTitle">Play early on Android.</h2>
+        <p data-copy="androidBody">Join closed testing on Google Play, play the full campaign and tell us what we can improve.</p>
+      </div>
+      <a class="button primary" href="https://forms.gle/mKwj6xQWo4FjbQhSA" target="_blank" rel="noopener noreferrer" data-coc-analytics="android-signup">
+        <span data-copy="androidButton">Apply to test on Android</span>
+        <span aria-hidden="true">↗</span>
+      </a>
     </section>
     <section class="features page-width" aria-label="How to play" id="features">
       <p class="eyebrow" data-copy="tour">In the courtroom</p>
@@ -107,20 +118,24 @@
           <p class="fineprint" data-copy="samplePrivacy">Your progress stays in this browser and doesn’t carry over to the app.</p>
         </div>
         <figure id="watch">
-          <video id="gameplay" controls muted loop playsinline preload="none" width="720" height="1280" aria-label="Cassation or Cell in the Classic theme">
-            <source id="video-source" type="video/mp4">
-            <track id="video-track" kind="captions" default>
+          <video id="gameplay" controls playsinline preload="none" width="1280" height="720" aria-label="Cassation or Cell trailer in the modern theme" poster="../video/trailer-en.jpg?v=129">
+            <source id="video-source" type="video/mp4" src="../video/trailer-en.mp4?v=129">
+            <track id="video-track" kind="captions" src="../video/trailer-en.vtt?v=129" srclang="en" label="English">
             <span data-copy="videoFallback">Your browser does not support this video.</span>
           </video>
-          <figcaption data-copy="actual">Gameplay · Classic theme</figcaption>
+          <noscript>
+            <a href="/coc/play/nl/#watch" lang="nl">Nederlands</a> ·
+            <a href="/coc/play/fr/#watch" lang="fr">Français</a> ·
+            <a href="/coc/play/de/#watch" lang="de">Deutsch</a> ·
+            <a href="/coc/play/en/#watch" lang="en">English</a>
+          </noscript>
+          <figcaption data-copy="actual">Trailer · Modern Gold</figcaption>
         </figure>
       </div>
     </section>
     <section class="get-section page-width" id="app" aria-labelledby="get-title">
-      <img class="app-icon" src="../assets/icon-192.png?v=128" width="96" height="96" loading="lazy" alt="">
       <p class="eyebrow" data-copy="app">In the app</p>
       <h2 id="get-title" data-copy="getTitle">Four courts. 1,021 questions.</h2>
-      <p class="availability" data-copy="full">The full game is temporarily free.</p>
       <div class="store-grid">
         <article>
           <h3>iPhone &amp; iPad</h3>
@@ -128,9 +143,9 @@
           <a class="button primary" href="https://apps.apple.com/be/app/id6790086255" target="_blank" rel="noopener noreferrer" data-copy="iosButton" data-coc-analytics="store-ios">View on the App Store</a>
         </article>
         <article>
-          <h3 data-copy="androidTitle">Test on Android</h3>
-          <p data-copy="androidBody">The Android version is still in closed testing on Google Play. Use the form to apply for a place in the test.</p>
-          <a class="button secondary" href="https://forms.gle/mKwj6xQWo4FjbQhSA" target="_blank" rel="noopener noreferrer" data-copy="androidButton" data-coc-analytics="android-signup">Apply to test on Android</a>
+          <h3>Android</h3>
+          <p data-copy="androidInfo">The Android version isn’t public yet. Fill in the form to request access to the test.</p>
+          <a class="button secondary" href="#android-test" data-copy="androidLink">How to sign up</a>
         </article>
       </div>
     </section>

@@ -38,8 +38,16 @@ for(const lang of languages){
     assert.match(html,/<meta name="description" content=".{80,200}">/);
     for(const alternate of languages)assert.ok(html.includes(`<link rel="alternate" hreflang="${alternate}" href="${base+alternate}/">`));
     assert.ok(html.includes(`<link rel="alternate" hreflang="x-default" href="${base}nl/">`));
-    assert.ok(html.includes('href="../site.css?v=128"'));
-    assert.ok(html.includes('src="../site.js?v=128"'));
+    assert.ok(html.includes('href="../site.css?v=129"'));
+    assert.ok(html.includes('src="../site.js?v=129"'));
+    for(const ext of ['jpg','mp4','vtt']){
+      const file=`video/trailer-${lang}.${ext}`;
+      assert.ok(html.includes(`../${file}?v=129`));
+      assert.ok(fs.statSync(path.join(__dirname,'coc/play',file)).size>100);
+    }
+    assert.ok(html.includes(`srclang="${lang}"`));
+    assert.doesNotMatch(html,/<video[^>]*\bautoplay\b/);
+    assert.match(html,/Geen abonnement|Sans abonnement|Kein Abo|No subscription/);
     assert.ok(html.includes('src="../assets/icon-192.png?v=128"'));
     assert.match(html,new RegExp(`href="/privacy/#${lang}" data-copy="privacy"`));
     assert.match(html,/itemscope itemtype="https:\/\/schema.org\/WebSite"/);
@@ -58,6 +66,18 @@ for(const lang of languages){
     assert.match(html,/https:\/\/apps.apple.com\/be\/app\/id6790086255/);
   });
 }
+
+test('social cards are linked directly in static HTML for crawlers',()=>{
+  for(const [page,key] of [['index.html','studio'],['coc/play/demo/index.html','nl'],['coc/play/index.html','nl'],...languages.map(l=>['coc/play/'+l+'/index.html',l])]){
+    const html=read(page);
+    const image='assets/social/'+key+'.jpg';
+    assert.ok(html.includes(`property="og:image" content="${base+image}"`),page);
+    assert.ok(html.includes(`name="twitter:image" content="${base+image}"`),page);
+    assert.ok(html.includes('property="og:image:width" content="1200"'));
+    assert.ok(html.includes('property="og:image:height" content="630"'));
+    assert.ok(fs.statSync(path.join(__dirname,'coc/play',image)).size>1000);
+  }
+});
 
 test('root sitemap and robots reference real canonical files without blocking crawl resources',()=>{
   const robots=read('robots.txt'),sitemap=read('sitemap.xml');

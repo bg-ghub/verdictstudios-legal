@@ -1,17 +1,16 @@
 :root {
   color-scheme: dark;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --paper: #f5ebd4;
-  --gold: #dfbf78;
-  --muted: #c0cdc1;
-  --hairline: #47604e;
-  background: #11281f;
+  --paper: #fff3da;
+  --gold: #efc979;
+  --muted: #c0cec5;
+  background: #061713;
   color: var(--paper);
 }
 * {box-sizing: border-box}
 html, body {margin: 0; min-width: 0}
 body {
-  background: radial-gradient(ellipse at 74% 38%, #294334 0, #142d22 42%, #0b2119 90%);
+  background: radial-gradient(ellipse at 74% 38%, #204038 0, #0b211c 42%, #061713 90%);
   line-height: 1.5;
 }
 a {color: var(--gold); text-underline-offset: .23em}
@@ -24,17 +23,18 @@ button {font: inherit; color: inherit; cursor: pointer}
   align-items: center; gap: clamp(2rem, 6vw, 7rem); padding: clamp(1rem, 3vh, 2.5rem) clamp(1.5rem, 6vw, 5rem);
 }
 .brief {max-width: 30rem; min-width: 0}
-.studio, .eyebrow {
-  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  text-transform: uppercase; letter-spacing: .12em;
-}
 .studio {
-  display: inline-flex; align-items: center; gap: .85rem;
-  min-height: 44px; font-size: .875rem; font-weight: 650; color: var(--paper); text-decoration: none;
+  display: inline-flex; align-items: center; gap: .7rem;
+  min-height: 44px; color: var(--paper); text-decoration: none;
+  font: bold 1.31rem/1 Georgia,serif; text-transform: uppercase; letter-spacing: .085em;
 }
-.studio::before {content: ""; width: 2.3rem; height: 1px; background: var(--gold)}
+.studio img {width: 2.7rem; height: auto}
+.studio span span {
+  display:block; margin-top:.34rem; padding-left:.1rem;
+  font:600 .65rem/1 system-ui,sans-serif; letter-spacing:.5em; color:var(--gold);
+}
 .brief-heading {margin-block: clamp(1.6rem, 6vh, 4rem) 1rem}
-.eyebrow {margin: 0 0 .8rem; font-size: .875rem; color: var(--gold); letter-spacing: .07em}
+.eyebrow {margin: 0 0 .8rem; font-size: .75rem; font-weight:650; text-transform:uppercase; color: var(--gold); letter-spacing: .17em}
 h1, .sheet-header h2 {font-family: Georgia, "Times New Roman", serif; text-wrap: balance}
 h1 {
   margin: 0; font-size: clamp(2.7rem, 5.5vw, 5rem); font-weight: normal;
@@ -42,7 +42,8 @@ h1 {
 }
 .lede {max-width: 34ch; color: #e4e7d8; font-size: clamp(1rem, 1.4vw, 1.17rem); line-height: 1.65}
 .footnote, .sheet-note {font-size: .94rem; color: var(--muted); max-width: 40ch}
-.footnote {border-top: 1px solid var(--hairline); margin: 1.65rem 0 .55rem; padding-top: 1rem}
+.availability {display:inline-flex; align-items:center; min-height:44px; font-weight:600; text-wrap:pretty}
+.footnote {margin: .9rem 0 .55rem}
 .desk-links, .sheet-links {display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.15rem}
 .desk-links a, .desk-links button, .sheet-links a, .sheet-links button {
   display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: .4rem 0;
@@ -66,7 +67,7 @@ h1 {
 .device::before {inset: 18% auto auto -2px; height: 2rem; box-shadow: 0 2.5rem #5a6157}
 .device::after {inset: 25% -2px auto auto; height: 3.25rem}
 .glass {
-  --phone-surface:#131711; --phone-ink:#e4e2d2;
+  --phone-surface:#061713; --phone-ink:#fff3da;
   display:grid; grid-template-rows:3rem minmax(0,1fr) 1.25rem; grid-template-columns:minmax(0,1fr);
   width: 100%; height: 100%; overflow: hidden; background: var(--phone-surface); color:var(--phone-ink);
   border: .28rem solid #090a09; border-radius: calc(var(--corner) - var(--rim));
@@ -108,7 +109,7 @@ dialog::backdrop {background: #07130de3}
   border-radius: .4rem; padding: .5rem .75rem;
 }
 .sheet-note {margin-block: .7rem}
-.sheet-links {margin-top: .5rem; border-top: 1px solid var(--hairline)}
+.sheet-links {margin-top: .5rem}
 #preferences .coc-consent {width: 100%; margin: .8rem 0 1rem}
 .noscript {
   position: fixed; inset: 15% 5% auto; width: fit-content; max-width: 90vw; margin-inline: auto;
