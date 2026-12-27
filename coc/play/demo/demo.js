@@ -5,7 +5,7 @@
   const COPY = {
     nl: {
       brand:'Cassatie of Cel', title:'Speel het eerste bedrijf', kicker:'Cassatie of Cel · Gratis webdemo',
-      heading:'Pleit je eerste zaak.', lede:'Speel het eerste bedrijf of oefen met 50 studievragen. Zet in Opties de muziek aan om de soundtrack te horen.',
+      heading:'Pleit je eerste zaak.', lede:'Speel het eerste bedrijf of oefen met 50 studievragen. Je kunt de muziek uitzetten in Opties of in het pauzemenu.',
       full:'Het volledige spel is nu tijdelijk gratis. Geen abonnement.',
       progress:'Je voortgang blijft in deze browser en gaat niet mee naar de app.', about:'Over het spel',
       options:'Website en privacy', close:'Terug naar het spel', privacy:'Privacy en contact', skip:'Naar het spel',
@@ -13,7 +13,7 @@
     },
     fr: {
       brand:'Cassation ou Cachot', title:'Jouer au premier acte', kicker:'Cassation ou Cachot · Démo gratuite',
-      heading:'Plaidez votre première affaire.', lede:'Jouez au premier acte ou révisez avec 50 questions. Pour écouter la bande originale, activez la musique dans les options.',
+      heading:'Plaidez votre première affaire.', lede:'Jouez au premier acte ou révisez avec 50 questions. Vous pouvez couper la musique dans les options ou le menu de pause.',
       full:'Le jeu complet est temporairement gratuit. Sans abonnement.',
       progress:'Votre progression reste dans ce navigateur et n’est pas transférée à l’application.', about:'À propos du jeu',
       options:'Site et confidentialité', close:'Revenir au jeu', privacy:'Confidentialité et contact', skip:'Accéder au jeu',
@@ -21,7 +21,7 @@
     },
     de: {
       brand:'Kassation oder Knast', title:'Den ersten Akt spielen', kicker:'Kassation oder Knast · Kostenlose Web-Demo',
-      heading:'Plädiere in deinem ersten Fall.', lede:'Spiele den ersten Akt oder übe mit 50 Fragen. Wenn du den Soundtrack hören möchtest, schalte in den Optionen die Musik ein.',
+      heading:'Plädiere in deinem ersten Fall.', lede:'Spiele den ersten Akt oder übe mit 50 Fragen. In den Optionen oder im Pausenmenü kannst du die Musik ausschalten.',
       full:'Das komplette Spiel ist jetzt für kurze Zeit kostenlos. Kein Abo.',
       progress:'Dein Fortschritt bleibt in diesem Browser und wird nicht in die App übernommen.', about:'Über das Spiel',
       options:'Website und Datenschutz', close:'Zurück zum Spiel', privacy:'Datenschutz und Kontakt', skip:'Zum Spiel',
@@ -29,7 +29,7 @@
     },
     en: {
       brand:'Cassation or Cell', title:'Play the first act', kicker:'Cassation or Cell · Free web demo',
-      heading:'Plead your first case.', lede:'Play the first act or practise with 50 study questions. To hear the soundtrack, turn on music in Options.',
+      heading:'Plead your first case.', lede:'Play the first act or practise with 50 study questions. You can turn off the music in Options or the pause menu.',
       full:'The full game is temporarily free. No subscription.',
       progress:'Your progress stays in this browser. It doesn’t carry over to the app.', about:'About the game',
       options:'Website and privacy', close:'Back to the game', privacy:'Privacy and contact', skip:'Skip to game',
@@ -121,5 +121,5 @@
     }
   });
   localize();
-  frame.src = 'game.html?lang=' + lang + '&v=gold1';
+  frame.src = 'game.html?lang=' + lang + '&v=gold2';
 })();
