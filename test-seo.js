@@ -16,7 +16,9 @@ for(const lang of languages){
     assert.ok(html.includes(`<h1 id="app-title" data-copy="name">${names[lang]}</h1>`));
     assert.ok(html.includes(`<link rel="canonical" href="${base+lang}/">`));
     assert.ok(html.includes(`<meta property="og:url" content="${base+lang}/">`));
-    assert.ok(html.includes(`<title>${names[lang]} — `));
+    assert.ok(html.includes(`<title>${names[lang]} - `));
+    assert.ok(html.includes('assets/court-gold.webp'));
+    for (const scene of ['case', 'verdict', 'favour']) assert.ok(html.includes(`assets/${scene}-${lang}.webp`));
     assert.match(html,/<meta name="description" content=".{80,200}">/);
     for(const alternate of languages)assert.ok(html.includes(`<link rel="alternate" hreflang="${alternate}" href="${base+alternate}/">`));
     assert.ok(html.includes(`<link rel="alternate" hreflang="x-default" href="${base}nl/">`));

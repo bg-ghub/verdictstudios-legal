@@ -11,67 +11,121 @@
 <meta property="og:title" content="Privacyverklaring · Cassatie of Cel">
 <meta property="og:description" content="Privacy policy for Cassatie of Cel in Nederlands, français, Deutsch and English.">
 <meta property="og:url" content="https://verdictstudios.be/privacy/">
+<meta name="theme-color" content="#061713">
+<!-- Self-contained legal pages: no font, image, analytics or script requests. -->
 <style>
-  :root{
-    --bg:#131711; --panel:#1C211A; --ink:#E4E2D2; --muted:#98A08B;
-    --line:#333A2E; --accent:#5FB380; --brass:#C9A84C;
+  :root {
+    color-scheme: dark;
+    --bg: #061713; --ink: #0b211c; --ivory: #fff3da; --muted: #c0cec5; --brass: #efc979;
+    --serif: Georgia, "Times New Roman", serif;
+    font: 100%/1.72 system-ui, sans-serif;
+    scroll-padding-block-start: 1.5rem;
   }
-  *{box-sizing:border-box}
-  body{
-    margin:0; background:linear-gradient(135deg,#1a3a2a 0%,#0f2818 100%);
-    color:var(--ink); font-family:Georgia,"Times New Roman",serif; line-height:1.6;
-    min-height:100vh; padding:32px 18px 72px;
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; color: var(--muted); background: var(--bg); overflow-wrap: anywhere; }
+  .masthead, .wrap { width: min(100% - 2.5rem, 46rem); margin-inline: auto; }
+  .masthead {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: .65rem 1rem; padding-block: 1.15rem; background: var(--bg);
   }
-  .wrap{max-width:760px; margin:0 auto}
-  .cap{font-family:Consolas,ui-monospace,monospace; font-size:12px; letter-spacing:.18em;
-    text-transform:uppercase; color:var(--muted)}
-  h1{color:var(--brass); font-size:34px; margin:.2em 0 .1em; text-shadow:0 2px 4px rgba(0,0,0,.35)}
-  h2{color:#d4b896; font-size:20px; margin:1.6em 0 .4em; border-bottom:1px solid var(--line); padding-bottom:.25em}
-  h3{color:#d4b896; font-size:16px; margin:1.3em 0 .3em}
-  .rule{border:0; border-top:2px solid var(--brass); width:64px; margin:14px 0}
-  a{color:var(--brass)}
-  .muted{color:var(--muted); font-size:14px; font-family:Consolas,ui-monospace,monospace}
-  ul{padding-left:1.3em}
-  li{margin:.35em 0}
-  strong{color:#d4b896}
-  .box{background:rgba(28,33,26,.6); border:1px solid var(--line); border-radius:4px; padding:14px 18px; margin:1.2em 0}
-  nav{margin:0 0 18px; font-family:Consolas,ui-monospace,monospace; font-size:13px}
-  nav a{margin-right:14px; text-decoration:none; border-bottom:1px solid transparent}
-  nav a:hover{border-bottom-color:var(--brass)}
-  a:focus-visible{outline:2px solid var(--brass); outline-offset:4px}
-  .studio-home{display:inline-block; text-underline-offset:.2em; font-weight:bold}
-  footer{margin-top:2.5em; color:var(--muted); font-size:13px; font-family:Consolas,ui-monospace,monospace}
-  section{padding-top:8px}
+  a { color: var(--brass); text-underline-offset: .23em; text-decoration-thickness: .075em; }
+  a:hover { color: var(--ivory); }
+  :focus-visible { outline: .17rem solid #fff4bb; outline-offset: .22rem; }
+  .wordmark {
+    display: inline-flex; gap: .7rem; align-items: center; color: var(--ivory);
+    font: bold 1.31rem/1 var(--serif); letter-spacing: .085em;
+    text-transform: uppercase; text-decoration: none;
+  }
+  .wordmark svg { width: 2.7rem; height: auto; color: var(--brass); }
+  .wordmark span span {
+    display: block; margin-top: .34rem; padding-left: .1rem;
+    font: 600 .65rem/1 system-ui, sans-serif; letter-spacing: .5em; color: var(--brass);
+  }
+  nav { display: flex; flex-wrap: wrap; gap: .2rem; }
+  nav a {
+    display: grid; place-items: center; min-width: 2.6rem; min-height: 2.7rem;
+    border-radius: .38rem; font-size: .83rem; font-weight: 600; letter-spacing: .05em;
+    text-decoration: none; color: var(--muted);
+  }
+  nav a:hover, body:has(#nl:target, #nl :target) a[href="#nl"],
+  body:has(#fr:target, #fr :target) a[href="#fr"],
+  body:has(#de:target, #de :target) a[href="#de"],
+  body:has(#en:target, #en :target) a[href="#en"] {
+    color: var(--brass); background: #eabe6817; box-shadow: inset 0 0 0 1px #eabe6866;
+  }
+  section { padding-block: clamp(2.3rem, 6vw, 4.5rem); }
+  .cap {
+    color: var(--brass); font-weight: 650; font-size: .75rem; line-height: 1.5;
+    letter-spacing: .16em; text-transform: uppercase;
+  }
+  h1, h2, h3 { color: var(--ivory); text-wrap: balance; hyphens: auto; }
+  h1 { font: 400 clamp(2.1rem, 6vw, 3.8rem)/1.07 var(--serif); letter-spacing: -.035em; margin: .65rem 0; }
+  h2 { font: 400 clamp(1.55rem, 3.6vw, 2rem)/1.2 var(--serif); letter-spacing: -.015em; margin: 2.1em 0 .6em; }
+  h3 { font-size: 1.08rem; line-height: 1.45; margin: 2rem 0 .5rem; }
+  h3:target { color: var(--brass); }
+  p, ul { margin: .85rem 0; }
+  ul { padding-inline-start: 1.4em; }
+  li { margin-block: .45em; }
+  li::marker { color: var(--brass); }
+  strong { color: var(--ivory); }
+  code { font-size: .91em; color: var(--ivory); }
+  .muted, .related, footer { font-size: .91rem; }
+  .related { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+  .box {
+    padding: clamp(1rem, 3.8vw, 1.75rem); margin-top: 1.7rem;
+    color: var(--ivory); background: var(--ink); border: 1px solid #efc97942; border-radius: .8rem;
+  }
+  .box strong { color: var(--brass); }
+  footer { padding-block: 1.5rem 3rem; }
+  @media screen and (min-width: 36rem) and (min-height: 32rem) {
+    .masthead { position: sticky; top: 0; z-index: 1; }
+    :root { scroll-padding-block-start: 6.5rem; }
+  }
+  @media(max-width:480px) {
+    .masthead, .wrap { width: calc(100% - 2rem); }
+    .wordmark { font-size: 1.02rem; gap: .45rem; }
+    .wordmark svg { width: 2.05rem; }
+    .wordmark span span { font-size: .54rem; }
+    nav a { min-width: 2.2rem; }
+  }
+  @media print {
+    :root { color-scheme: light; --bg: white; --ink: white; --muted: #222; --ivory: #111; --brass: #333; }
+    .masthead, .related { display: none; }
+    .wrap { width: 100%; }
+    section + section { break-before: page; }
+    h1, h2, h3 { break-after: avoid; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-
-<header><a class="studio-home" href="/" aria-label="Verdict Studios – homepage">Verdict Studios</a></header>
-
-<aside class="box" aria-label="Cassatie of Cel / Cassation ou Cachot / Kassation oder Knast / Cassation or Cell">
-  <strong>Cassatie of Cel</strong>
-  <p><a href="/coc/play/?lang=nl" lang="nl">Spel &amp; gratis preview</a> ·
-  <a href="/coc/play/?lang=fr" lang="fr">Le jeu et sa démo gratuite</a> ·
-  <a href="/coc/play/?lang=de" lang="de">Spiel &amp; kostenlose Vorschau</a> ·
-  <a href="/coc/play/?lang=en" lang="en">Game &amp; free sample</a></p>
-</aside>
-
-<nav aria-label="Taal / Langue / Sprache / Language">
-  <a href="#nl" lang="nl">Nederlands</a><a href="#fr" lang="fr">Français</a><a href="#de" lang="de">Deutsch</a><a href="#en" lang="en">English</a>
-</nav>
-<p class="muted"><a href="/coc/delete-data/#nl" lang="nl">Gegevens verwijderen</a> ·
-<a href="/coc/delete-data/#fr" lang="fr">Supprimer vos données</a> ·
-<a href="/coc/delete-data/#de" lang="de">Daten löschen</a> ·
-<a href="/coc/delete-data/#en" lang="en">Delete your data</a></p>
+<header class="masthead">
+  <a class="wordmark" href="/">
+    <svg width="46" height="46" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+      <path d="M1 14 24 2l23 12v2L24 6 1 16Z"/>
+      <path d="m24 9 3 3-3 3-3-3Z"/>
+      <path d="M4 17h15v2h-4l9.8 18.4L34 19h-5v-2h15v2h-5L25 46h-2L9 19H4Z"/>
+      <path d="M21 18h6l-3 10Z"/>
+    </svg>
+    <span>Verdict <span>Studios</span></span>
+  </a>
+  <nav aria-label="Taal / Langue / Sprache / Language">
+    <a href="#nl" lang="nl" aria-label="Nederlands" title="Nederlands">NL</a>
+    <a href="#fr" lang="fr" aria-label="Français" title="Français">FR</a>
+    <a href="#de" lang="de" aria-label="Deutsch" title="Deutsch">DE</a>
+    <a href="#en" lang="en" aria-label="English" title="English">EN</a>
+  </nav>
+</header>
+<main class="wrap">
 
 <!-- ============================ NEDERLANDS ============================ -->
 <section id="nl" lang="nl">
-  <div class="cap">Verdict Studios</div>
-  <h1>Privacyverklaring</h1>
   <div class="cap">Cassatie of Cel · Cassation or Cell</div>
-  <hr class="rule">
+  <h1>Privacyverklaring</h1>
   <p class="muted">Laatst bijgewerkt: 18 december 2026</p>
+  <p class="related">
+    <a href="/coc/delete-data/#nl" lang="nl">Gegevens verwijderen</a>
+    <a href="/coc/play/?lang=nl" lang="nl">Spel &amp; gratis preview</a>
+  </p>
 
   <div class="box">
     <strong>Kort:</strong> Cassatie of Cel heeft een gratis demo die offline speelbaar is en
@@ -363,10 +417,13 @@
 
 <!-- ============================= FRANÇAIS ============================= -->
 <section id="fr" lang="fr">
-  <hr class="rule">
-  <h1>Politique de confidentialité</h1>
   <div class="cap">Cassation ou Cachot</div>
+  <h1>Politique de confidentialité</h1>
   <p class="muted">Dernière mise à jour : 18 décembre 2026</p>
+  <p class="related">
+    <a href="/coc/delete-data/#fr" lang="fr">Supprimer vos données</a>
+    <a href="/coc/play/?lang=fr" lang="fr">Le jeu et sa démo gratuite</a>
+  </p>
 
   <div class="box">
     <strong>En bref :</strong> Cassation ou Cachot propose une démo gratuite jouable hors
@@ -684,10 +741,13 @@
 
 <!-- ============================== DEUTSCH ============================= -->
 <section id="de" lang="de">
-  <hr class="rule">
-  <h1>Datenschutzerklärung</h1>
   <div class="cap">Kassation oder Knast</div>
+  <h1>Datenschutzerklärung</h1>
   <p class="muted">Zuletzt aktualisiert: 18. Dezember 2026</p>
+  <p class="related">
+    <a href="/coc/delete-data/#de" lang="de">Daten löschen</a>
+    <a href="/coc/play/?lang=de" lang="de">Spiel &amp; kostenlose Vorschau</a>
+  </p>
 
   <div class="box">
     <strong>Kurz gesagt:</strong> Kassation oder Knast bietet eine offline spielbare,
@@ -1000,10 +1060,13 @@
 
 <!-- ============================== ENGLISH ============================= -->
 <section id="en" lang="en">
-  <hr class="rule">
-  <h1>Privacy Policy</h1>
   <div class="cap">Cassation or Cell</div>
+  <h1>Privacy Policy</h1>
   <p class="muted">Last updated: 18 December 2026</p>
+  <p class="related">
+    <a href="/coc/delete-data/#en" lang="en">Delete your data</a>
+    <a href="/coc/play/?lang=en" lang="en">Game &amp; free sample</a>
+  </p>
 
   <div class="box">
     <strong>In short:</strong> Cassation or Cell has an offline-playable free demo and an
@@ -1275,6 +1338,6 @@
   Belgian law and is not legal advice.
 </footer>
 
-</div>
+</main>
 </body>
 </html>

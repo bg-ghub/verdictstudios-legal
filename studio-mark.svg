@@ -1,4 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
-  <rect x="1" y="1" width="46" height="46" rx="8" fill="#10271e" stroke="#dcbe78"/>
-  <path d="M12 15h6l6 17 6-17h6M10 36h28" fill="none" stroke="#f0d496" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="brass" x2="0" y2="1">
+      <stop stop-color="#ffe4a3"/>
+      <stop offset=".52" stop-color="#efc979"/>
+      <stop offset="1" stop-color="#c99141"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#brass)">
+    <path d="M1 14 24 2l23 12v2L24 6 1 16Z"/>
+    <path d="m24 9 3 3-3 3-3-3Z"/>
+    <path d="M4 17h15v2h-4l9.8 18.4L34 19h-5v-2h15v2h-5L25 46h-2L9 19H4Z"/>
+    <path d="M21 18h6l-3 10Z"/>
+  </g>
 </svg>
