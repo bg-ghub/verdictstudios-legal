@@ -5,7 +5,7 @@
       title: 'Verdict Studios - Onafhankelijke gamestudio in Gent',
       skip: 'Naar de inhoud', navigation: 'Hoofdnavigatie', language: 'Taal', legal: 'Juridische informatie',
       gameNav: 'Het spel', studioNav: 'De studio', contact: 'Contact',
-      genre: 'De Belgische rechtsquiz', first: 'Cassatie', or: 'of', last: 'Cel',
+      genre: 'Dé Belgische rechtsquiz', first: 'Cassatie', or: 'of', last: 'Cel',
       gameDescription: 'Vier middelen, maar één houdt stand. Pleit je een weg naar het Hof van Cassatie of ruil je toga voor een cel in Sint-Gillis.',
       offer: 'Het volledige spel is nu tijdelijk gratis.', scope: 'In de webdemo speel je alleen het eerste bedrijf.',
       appStore: 'App Store', play: 'Webdemo', testing: 'Word Android-tester', discover: 'Meer over het spel', art: 'De advocaat uit Cassatie of Cel',

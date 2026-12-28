@@ -67,8 +67,7 @@ a:hover { color: var(--brass); }
   color: var(--brass); font-weight: 650; font-size: .75rem; line-height: 1.45;
   letter-spacing: .2em; text-transform: uppercase;
 }
-.genre { display: flex; align-items: center; gap: .8rem; }
-.genre svg, .button svg { flex: none; }
+.button svg { flex: none; }
 h1, h2 { font-family: var(--serif); font-weight: 400; }
 h1 {
   margin: .2em 0 .24em -.035em; font-size: clamp(4.5rem, 8.6vw, 8.6rem);
@@ -146,9 +145,8 @@ h1 {
   .game-art::after { background: linear-gradient(0deg, #041411 1%, #041411c2 19%, transparent 49%); }
   .showcase { min-height: auto; padding: calc(var(--art-height) * .78) 0 2.5rem; }
   .game-copy { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 32rem; margin-inline: auto; text-align: center; }
-  .genre, .actions { justify-content: center; }
-  .genre { font-size: .68rem; gap: .5rem; letter-spacing: .15em; }
-  .genre svg { width: 1.38rem; }
+  .actions { justify-content: center; }
+  .genre { font-size: .68rem; letter-spacing: .15em; }
   h1 { margin: .18em 0 .27em; font-size: min(13.5vw, 4.8rem); line-height: 1.06; }
   :lang(en) h1 { font-size: min(12vw, 4.6rem); }
   :lang(fr) h1, :lang(de) h1 { font-size: min(10vw, 3.85rem); }
