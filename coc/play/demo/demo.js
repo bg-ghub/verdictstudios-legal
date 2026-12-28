@@ -123,5 +123,5 @@
     }
   });
   localize();
-  frame.src = 'game.html?lang=' + lang + '&v=gold4';
+  frame.src = 'game.html?lang=' + lang + '&v=gold5';
 })();
