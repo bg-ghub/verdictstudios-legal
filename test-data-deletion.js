@@ -48,7 +48,11 @@ for (const lang of languages) {
     const section = html.match(new RegExp(`<section id="${lang}"[^>]*>([\\s\\S]*?)</section>`))?.[1];
     const planned = section?.match(new RegExp(`<h3 id="analytics-delete-${lang}">([\\s\\S]*?)<h3 id="website-delete-${lang}">`))?.[1];
     assert.ok(planned, `${lang}: missing versioned analytics deletion section`);
-    for (const value of ['7', '30', '32', 'Hetzner', 'GmbH', '1.2.1', 'iOS 1.2.2', '1.2.3', '1.2.4', 'Android', 'TestFlight', `https://verdictstudios.be/privacy/#analytics-${lang}`]) {
+    const optOut = {nl:'Opties → Optionele gebruikstellingen → Niet delen',
+      fr:'Options → Comptages d’utilisation facultatifs → Ne pas partager',
+      de:'Optionen → Optionale Nutzungszählungen → Nicht teilen', en:'Options → Optional usage counts → Do not share'};
+    assert.ok(planned.includes(optOut[lang]), `${lang}: missing in-game campaign withdrawal path`);
+    for (const value of ['7', '30', '32', 'Hetzner', 'GmbH', '1.2.1', 'iOS 1.2.2', '1.2.3', '1.2.4', '1.2.5', 'iOS 1.2.6', '1.2.7', 'Android', 'TestFlight', `https://verdictstudios.be/privacy/#analytics-${lang}`]) {
       assert.ok(planned.includes(value), `${lang}: missing ${value}`);
     }
     const required = {
@@ -91,7 +95,7 @@ for (const lang of languages) {
 
 test('English deletion instructions distinguish device, platform and developer-held records', () => {
   const english = html.match(/<section id="en"[^>]*>([\s\S]*?)<\/section>/)[1];
-  for (const topic of [/Last updated: 18 December 2026/, /no Verdict Studios player account or server-side career database/,
+  for (const topic of [/Last updated: 28 December 2026/, /no Verdict Studios player account or server-side career database/,
     /not Offload App/, /backups must be managed separately/, /entitlement-cache entries may survive/,
     /does not erase store purchase history, revoke your unlock or refund/,
     /Leaving does not automatically delete your form responses/, /no passwords or payment-card details/,
