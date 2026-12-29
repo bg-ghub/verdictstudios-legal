@@ -56,7 +56,7 @@ for (const lang of languages) {
       fr:'Options → Comptages d’utilisation facultatifs → Ne pas partager',
       de:'Optionen → Optionale Nutzungszählungen → Nicht teilen', en:'Options → Optional usage counts → Do not share'};
     assert.ok(planned.includes(optOut[lang]), `${lang}: missing in-game campaign withdrawal path`);
-    for (const value of ['28', '2026', '50', '30', '7', 'HTTPS', 'Hetzner Online', 'GmbH', '1.2.1', 'iOS 1.2.2', '1.2.3', '1.2.4', '1.2.5', 'iOS 1.2.6', '1.2.7', 'Android', 'TestFlight']) {
+    for (const value of ['28', '2026', '50', '30', '7', 'HTTPS', 'Hetzner Online', 'GmbH', '1.2.1', 'iOS 1.2.2', '1.2.3', '1.2.4', '1.2.5', 'iOS 1.2.6', '1.2.7', '1.2.11', 'Android', 'TestFlight']) {
       assert.ok(planned.includes(value), `${lang}: missing analytics detail ${value}`);
     }
     assert.doesNotMatch(planned, /AWS|Amazon Web Services|DynamoDB/);
